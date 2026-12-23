@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Basketball Rules Guide</title>
+<meta name="description" content="Learn the basketball rules, watch how they work, and test yourself with a quiz. Includes our league's special rules.">
+<meta property="og:title" content="Magic Basketball Rules Guide">
+<meta property="og:description" content="Learn the rules, watch how they work, then take the quiz!">
+<meta name="theme-color" content="#0B1B33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%80%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0B1B33;--blue:#0077C0;--blue-d:#00548C;--sky:#E6F2FB;--silver:#C4CED4;
+  --paper:#F4F7FA;--ink:#14213A;--ok:#17703A;--bad:#B3261E;--warn:#9A4D00;--gold:#FFC72C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Avenir Next","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;font-size:18px}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+a{color:var(--blue-d)}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.hero{background:linear-gradient(135deg,#0B1B33 0%,#00548C 62%,#0077C0 100%);color:#fff;padding:44px 0 40px}
+.hero .kicker{margin:0 0 8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);font-size:.9rem}
+.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:900}
+.hero .sub{font-size:1.2rem;max-width:34ch;margin:14px 0 22px;color:#E6F2FB}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.dark{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.btn.small{min-height:44px;padding:8px 16px;font-size:.95rem}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+
+.topnav{position:sticky;top:0;z-index:20;background:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topnav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+.topnav a,.topnav button{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;color:#fff;text-decoration:none;font:inherit;font-weight:700;font-size:.95rem;background:transparent;border:0;cursor:pointer;white-space:nowrap}
+.topnav a:hover,.topnav button:hover{background:rgba(255,255,255,.14)}
+.topnav a[aria-current=page]{background:var(--gold);color:var(--navy)}
+.topnav a[aria-current=page]:hover{background:var(--gold)}
+
+.note{background:#fff;border:2px solid var(--silver);border-radius:16px;padding:16px 18px;margin:22px 0}
+.note h2{font-size:1.15rem;margin-bottom:6px}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+
+.glance{background:var(--navy);color:#fff;border-radius:18px;padding:18px;margin:22px 0}
+.glance h2{font-size:1.25rem;margin-bottom:4px}
+.glance p{margin:0 0 12px;color:var(--silver)}
+.glance ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.glance a{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:#fff;text-decoration:none;font-weight:700;min-height:48px}
+.glance a:hover{background:rgba(255,255,255,.2)}
+.glance .star{color:var(--gold)}
+@media(min-width:720px){.glance ul{grid-template-columns:1fr 1fr}}
+
+.part{margin:44px 0 8px}
+.part h2{font-size:clamp(1.5rem,5vw,2rem);font-weight:900}
+.part p{margin:6px 0 0;color:#38506E}
+
+.rule{background:#fff;border-radius:20px;padding:20px 18px;margin:20px 0;box-shadow:0 2px 12px rgba(11,27,51,.1);border:2px solid #E3EAF1}
+.rule.league{border-color:var(--blue);background:linear-gradient(#fff,#F1F8FE)}
+.rule>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rule .num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.2rem}
+.rule h3{font-size:1.5rem;font-weight:900}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.badge b{color:var(--gold)}
+.big{font-size:1.25rem;font-weight:800;margin:4px 0 14px}
+.sub-h{font-size:1.05rem;font-weight:800;margin:22px 0 10px;color:var(--blue-d)}
+.pair{display:grid;gap:14px;grid-template-columns:1fr;margin:8px 0 16px}
+@media(min-width:720px){.pair{grid-template-columns:1fr 1fr}}
+.solo{max-width:520px;margin:8px auto 16px}
+
+.scene-card{border:2px solid #D3DEE8;border-radius:14px;overflow:hidden;background:#fff}
+.scene-card svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.verdict{padding:8px 12px;font-weight:800;font-size:.98rem}
+.verdict.ok{background:#DFF3E6;color:#0E5A2B}
+.verdict.bad{background:#FBE0DD;color:#8E1B14}
+.verdict.foul{background:#FFE9C7;color:#6E3500}
+.verdict.info{background:#E6F2FB;color:#00436E}
+.verdict.q{background:#EEF1F5;color:#2A3B52}
+.ctl{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#F2F6FA;border-top:1px solid #DCE5EE}
+.ctl .play{flex:0 0 auto;min-width:104px;min-height:44px;border-radius:999px;border:0;background:var(--blue-d);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;padding:6px 14px}
+.ctl .scrub{flex:1 1 auto;min-width:0;height:44px;accent-color:var(--blue)}
+.cap{margin:0;padding:10px 14px 12px;font-size:1rem;min-height:3.6em;background:#fff}
+
+.dd{display:grid;gap:12px;margin:10px 0}
+@media(min-width:720px){.dd{grid-template-columns:1fr 1fr}}
+.dd>div{border-radius:12px;padding:12px 16px}
+.dd h4{font-size:1rem;margin-bottom:4px}
+.dd ul{margin:0;padding-left:20px}
+.dd li{margin:4px 0}
+.do{background:#EAF7EF;border-left:6px solid var(--ok)}
+.dont{background:#FDECEA;border-left:6px solid var(--bad)}
+.hook{background:#FFF6D6;border-left:6px solid var(--gold);border-radius:10px;padding:10px 14px;font-weight:800;margin:12px 0 6px}
+.then{margin:8px 0 0;color:#2F4560}
+.then b{color:var(--ink)}
+details.more{margin-top:12px;background:#F2F6FA;border-radius:12px;padding:8px 14px}
+details.more summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details.more p{margin:6px 0 10px}
+
+.chips{display:grid;gap:10px;margin:10px 0 14px}
+@media(min-width:720px){.chips{grid-template-columns:repeat(3,1fr)}}
+.chip{background:#F2F6FA;border-radius:14px;padding:12px 14px;border:2px solid #D3DEE8}
+.chip .n{font-size:2rem;font-weight:900;color:var(--blue-d);line-height:1}
+.chip p{margin:4px 0 0;font-size:.98rem}
+.cards3{display:grid;gap:10px;margin:10px 0}
+@media(min-width:720px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.mini{background:#F2F6FA;border-radius:14px;padding:12px 14px;border:2px solid #D3DEE8}
+.mini h4{font-size:1.05rem;margin-bottom:4px}
+.mini p{margin:0;font-size:.98rem}
+
+table.tbl{border-collapse:collapse;width:100%;margin:10px 0;font-size:1rem}
+.tbl th,.tbl td{border:2px solid #D3DEE8;padding:8px 10px;text-align:left}
+.tbl th{background:#E6F2FB}
+.tbl .y{color:var(--ok);font-weight:800}
+.tbl .n{color:var(--bad);font-weight:800}
+
+.widget{background:#FFF;border:3px dashed var(--blue);border-radius:16px;padding:16px;margin:14px 0}
+.widget h4{font-size:1.15rem;margin-bottom:6px}
+.widget p{margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.seg button{flex:1 1 200px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid #9FB4C8;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.slider-row{display:block;margin:8px 0}
+.slider-row input{width:100%;height:44px;accent-color:var(--blue)}
+.slider-row .lead{font-weight:800}
+.result{border-radius:12px;padding:12px 14px;font-weight:700;margin-top:6px}
+.result.ok{background:#DFF3E6;color:#0E5A2B}
+.result.bad{background:#FBE0DD;color:#8E1B14}
+.result.info{background:#E6F2FB;color:#00436E}
+.arc-svg{display:block;width:100%;height:auto;border-radius:12px;border:2px solid #D3DEE8;touch-action:none;user-select:none;-webkit-user-select:none}
+.arc-svg .drag{cursor:grab}
+.arc-svg .drag:focus-visible{outline:none}
+.arc-svg .drag:focus-visible circle.body{stroke:var(--gold);stroke-width:5}
+.arc-btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+
+.basics{display:grid;gap:16px}
+@media(min-width:720px){.basics{grid-template-columns:1fr 1fr}}
+.basics .rule{margin:0}
+.basics h3{font-size:1.3rem}
+
+.quiz{background:#fff;border-radius:22px;border:3px solid var(--navy);padding:20px 18px;margin:20px 0 40px}
+.quiz-intro p{margin:0 0 14px}
+.qbar{height:14px;border-radius:999px;background:#E1E8EF;overflow:hidden;margin:6px 0 4px}
+.qbar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;color:#38506E}
+.qtext{font-size:1.3rem;font-weight:800;margin:14px 0 10px}
+.qscene{max-width:560px;margin:8px 0 12px}
+.choice{display:block;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border:3px solid #BFCEDC;border-radius:14px;background:#fff;font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;min-height:56px;color:var(--ink)}
+.choice:hover:not([disabled]){border-color:var(--blue);background:#F1F8FE}
+.choice[disabled]{cursor:default}
+.choice.correct{border-color:var(--ok);background:#E3F5EA;color:#0E4D25}
+.choice.wrong{border-color:var(--bad);background:#FDECEA;color:#7A150F}
+.choice.dim{opacity:.6}
+.feedback{border-radius:14px;padding:14px 16px;margin:12px 0}
+.feedback.ok{background:#E3F5EA;border-left:8px solid var(--ok)}
+.feedback.bad{background:#FDECEA;border-left:8px solid var(--bad)}
+.feedback h4{font-size:1.15rem;margin-bottom:4px}
+.feedback p{margin:0 0 6px}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.rank{text-align:center;padding:10px 0}
+.rank .score{font-size:3.2rem;font-weight:900;color:var(--blue-d);line-height:1}
+.rank .title{font-size:1.7rem;font-weight:900;margin:6px 0}
+.rank .emoji{font-size:3rem}
+.missed{background:#F2F6FA;border-radius:14px;padding:12px 16px;margin:14px 0}
+.missed ul{margin:6px 0 0;padding-left:20px}
+.missed li{margin:6px 0}
+
+footer.foot{background:var(--navy);color:#C9D6E2;padding:26px 0 40px;margin-top:30px;text-align:center}
+footer.foot p{margin:0 0 10px}
+footer.foot .btn{margin-top:6px}
+
+#cheatsheet{display:none}
+
+@media print{
+  @page{margin:.5in}
+  body{background:#fff;font-size:11.5pt;color:#000}
+  body>*:not(#cheatsheet){display:none!important}
+  #cheatsheet{display:block}
+  #cheatsheet h1{font-size:20pt;margin-bottom:2pt}
+  #cheatsheet h2{font-size:13pt;margin:10pt 0 3pt;border-bottom:2px solid #0077C0;color:#00548C}
+  #cheatsheet ul{margin:0;padding-left:16pt}
+  #cheatsheet li{margin:2pt 0;line-height:1.3}
+  #cheatsheet .star{font-weight:700}
+  #cheatsheet .small{font-size:9.5pt;color:#333;margin-top:8pt}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qbar i{transition:none}}
+#basics-overback{grid-column:1/-1}
+
+.qtext:focus{outline:none}
+
+.page[hidden]{display:none}
+.page>.part:first-child{margin-top:28px}
+.page:focus,.page h2:focus{outline:none}
+.pager{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:40px 0 12px;padding-top:20px;border-top:3px dashed var(--silver)}
+.pager .pos{font-weight:800;color:#38506E;order:0}
+.pager .btn.ghost{color:var(--blue-d);border-color:var(--blue-d);background:#fff}
+.pager .btn.ghost:hover{background:var(--sky)}
+@media(max-width:560px){.pager{flex-direction:column-reverse;align-items:stretch;text-align:center}.pager .btn{width:100%}.pager span:empty{display:none}}
+
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:.95rem;margin-top:10px}
+.key .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--silver)}
+.key .dot.off{background:#0077C0}
+.key .dot.def{background:#16202E}
+
+.fine{background:#FFF8E1;border-left:6px solid var(--gold);border-radius:10px;padding:10px 14px;font-weight:700;margin:14px 0}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<marker id="ah-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0077C0"/></marker>
+<marker id="ah-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C62828"/></marker>
+<marker id="ah-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B35C00"/></marker>
+<marker id="ah-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16202E"/></marker>
+</defs></svg>
+
+<nav class="topnav" aria-label="Pages">
+  <div class="wrap">
+    <a href="#top" data-nav="home">🏠 Start</a>
+    <a href="#part-moving" data-nav="moving">1 · Moving</a>
+    <a href="#part-fouls" data-nav="fouls">2 · Fouls</a>
+    <a href="#part-ft" data-nav="ft">3 · Free Throws</a>
+    <a href="#league" data-nav="league">4 · League Rules</a>
+    <a href="#basics" data-nav="basics">5 · Basics</a>
+    <a href="#quiz-top" data-nav="quiz">6 · Quiz</a>
+    <button type="button" class="js-print">🖨 Print cheat sheet</button>
+  </div>
+</nav>
+<main id="main">
+<div class="page" id="page-home" data-page="home">
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">🏀 Magic Basketball</p>
+    <h1>Know the Rules.<br>Play Smart.</h1>
+    <p class="sub">Learn the rules, watch how they work, then test yourself in the quiz!</p>
+    <div class="hero-btns">
+      <a class="btn primary" href="#part-moving">Start learning</a>
+      <a class="btn" href="#quiz-top">Jump to the quiz</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="note" aria-labelledby="parents-h">
+  <h2 id="parents-h">📣 Note to parents</h2>
+  <p>This guide teaches the basic rules of basketball, plus the special rules in our league. Your player can read it on a phone, tablet, or computer. Everything is a short picture lesson, and the diagrams can be played, paused, and replayed.</p>
+  <p><strong>A fun way to use it:</strong> read one rule together, press ▶ to watch it, then ask your player to explain it back to you. After that, try the quiz! It can be taken as many times as they like. Nothing is saved or sent to anyone.</p>
+  <p>The guide has 6 short parts, one page each. Use the <strong>Next</strong> button at the bottom of each page, or the tabs at the top, to move along.</p>
+  <p>Want a paper copy for the fridge? Print the one-page cheat sheet:</p>
+  <p><button type="button" class="btn dark small js-print">🖨 Print cheat sheet</button></p>
+  <p>— Coach</p>
+</section>
+
+<section class="glance" aria-labelledby="glance-h">
+  <h2 id="glance-h">⭐ Our league rules at a glance</h2>
+  <p>These rules are special to OUR league. Tap one to learn more.</p>
+  <ul>
+    <li><a href="#half"><span class="star">⭐</span><span>Half-court defense: wait for the ball at half court</span></a></li>
+    <li><a href="#press"><span class="star">⭐</span><span>No pressing until the last 4 minutes (and only if the score allows)</span></a></li>
+    <li><a href="#outside"><span class="star">⭐</span><span>Only 2 defenders outside the 3-point line</span></a></li>
+    <li><a href="#freethrows"><span class="star">⭐</span><span>Free throws: stay on the block until the ball touches the rim</span></a></li>
+  </ul>
+</section>
+<nav class="pager" aria-label="Move between parts"><span></span><span class="pos">Start here</span><a class="btn primary" href="#part-moving">Part 1: Moving With the Ball →</a></nav>
+</div>
+</div>
+<div class="page wrap" id="page-moving" data-page="moving" hidden>
+<div class="part" id="part-moving">
+  <h2>🏀 Part 1: Moving With the Ball</h2>
+  <p>Three of the "Big 5" rules every basketball player needs to know: steps, dribbling, and the lane.</p>
+  <p class="key"><span class="dot off"></span> Blue = the team with the ball (offense) &nbsp; <span class="dot def"></span> Dark = the defense</p>
+</div>
+
+<article class="rule" id="travel" aria-labelledby="travel-h">
+  <header><span class="num">1</span><h3 id="travel-h">Traveling</h3></header>
+  <p class="big">Once you stop dribbling, you can't walk or run with the ball.</p>
+  <h4 class="sub-h">How many steps can you take?</h4>
+  <div class="pair">
+    <div data-scene="TR1"></div>
+    <div data-scene="TR2"></div>
+  </div>
+  <h4 class="sub-h">What about your pivot foot?</h4>
+  <p>When you stop with the ball, one foot becomes your <strong>pivot foot</strong>. It's the foot that stays planted on the floor while you hold the ball. You can spin on it. You can't slide it, drag it, or hop on it.</p>
+  <div class="pair">
+    <div data-scene="TR3"></div>
+    <div data-scene="TR4"></div>
+  </div>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Dribble to move around.</li>
+      <li>Spin and turn on your pivot foot.</li>
+      <li>Pick up the ball and take up to 2 steps to shoot or pass. This is how layups work!</li>
+    </ul></div>
+    <div class="dont"><h4>❌ Traveling</h4><ul>
+      <li>Taking 3 or more steps with the ball.</li>
+      <li>Sliding, dragging, or hopping on your pivot foot.</li>
+      <li>Walking with the ball without dribbling.</li>
+    </ul></div>
+  </div>
+  <p class="hook">🧠 Remember it: Dribble to move. Pivot to turn. Two steps, then go!</p>
+  <p class="then"><b>What happens:</b> It's a turnover. The other team gets the ball.</p>
+</article>
+
+<article class="rule" id="double" aria-labelledby="double-h">
+  <header><span class="num">2</span><h3 id="double-h">Double Dribble</h3></header>
+  <p class="big">When you stop dribbling, you can't start dribbling again.</p>
+  <div class="pair">
+    <div data-scene="DD1"></div>
+    <div data-scene="DD2"></div>
+  </div>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Dribble the ball with either hand.</li>
+      <li>Stop dribbling, then pass, shoot, or pivot.</li>
+      <li>Dribble all the way to the basket and shoot.</li>
+    </ul></div>
+    <div class="dont"><h4>❌ Double dribble</h4><ul>
+      <li>Dribble, hold the ball, then dribble again.</li>
+    </ul></div>
+  </div>
+  <p class="hook">🧠 Remember it: Once you hold it, you're done dribbling!</p>
+  <p class="then"><b>What happens:</b> It's a turnover. The other team gets the ball.</p>
+</article>
+
+<article class="rule" id="three" aria-labelledby="three-h">
+  <header><span class="num">3</span><h3 id="three-h">3 Seconds in the Lane</h3></header>
+  <p class="big">On offense, don't stay in the lane for 3 seconds in a row.</p>
+  <p>The <strong>lane</strong> is the painted box in front of the basket. Some people call it "the paint" or "the key." In the pictures below, it has a gold outline so you can find it.</p>
+  <div class="pair">
+    <div data-scene="S3A"></div>
+    <div data-scene="S3B"></div>
+  </div>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Cut through the lane quickly.</li>
+      <li>Step out with both feet, then come back in. The count starts over.</li>
+      <li>Defenders can stand in the lane. This rule is for the team with the ball.</li>
+    </ul></div>
+    <div class="dont"><h4>❌ 3 seconds</h4><ul>
+      <li>Standing in the lane for 3 seconds in a row while your team has the ball.</li>
+    </ul></div>
+  </div>
+  <p class="hook">🧠 Remember it: Count "1-Mississippi, 2-Mississippi," then get out!</p>
+  <p class="then"><b>What happens:</b> It's a turnover. The other team gets the ball.</p>
+</article>
+<nav class="pager" aria-label="Move between parts"><a class="btn ghost" href="#top">← Start</a><span class="pos">Part 1 of 6</span><a class="btn primary" href="#part-fouls">Part 2: Fouls →</a></nav>
+</div>
+<div class="page wrap" id="page-fouls" data-page="fouls" hidden>
+<div class="part" id="part-fouls">
+  <h2>🤝 Part 2: Fouls and Contact</h2>
+  <p>Big 5 rule #4. Basketball is a contact sport. What matters is HOW you use your body.</p>
+  <p class="key"><span class="dot off"></span> Blue = the team with the ball (offense) &nbsp; <span class="dot def"></span> Dark = the defense</p>
+</div>
+
+<article class="rule" id="fouls" aria-labelledby="fouls-h">
+  <header><span class="num">4</span><h3 id="fouls-h">Fouls</h3></header>
+  <p class="big">Play the ball, not the body.</p>
+  <p>Basketball is a contact game. You can play hard, be aggressive, and stand your ground. A foul is about <strong>HOW</strong> you use your body: pushing, holding, hitting, or reaching in the wrong way.</p>
+  <h4 class="sub-h">The fouls to know best</h4>
+  <div class="cards3">
+    <div class="mini"><h4>🙌 Reaching</h4><p>Reaching in and hitting the dribbler's arm or body instead of the ball.</p></div>
+    <div class="mini"><h4>🎯 Shooting foul</h4><p>Hitting a player who is in the act of shooting. The shooter gets free throws.</p></div>
+    <div class="mini"><h4>✋ Pushing or holding</h4><p>Shoving, grabbing, or hanging on to another player.</p></div>
+  </div>
+  <div class="pair">
+    <div data-scene="FR2"></div>
+    <div data-scene="FS"></div>
+  </div>
+  <h4 class="sub-h">What kind of contact is OK?</h4>
+  <p>Some contact is just part of the game. In these pictures, a <strong>green ring</strong> means OK contact. A <strong>gold star</strong> means a foul.</p>
+  <div class="pair">
+    <div data-scene="FR1"></div>
+    <div data-scene="FO"></div>
+  </div>
+  <h4 class="sub-h">On defense</h4>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Stand your ground. You don't have to back up.</li>
+      <li>Slide your feet to stay in front, with your hands up.</li>
+      <li>Light body contact when you are in a good spot.</li>
+      <li>Go for the ball with your hands.</li>
+    </ul></div>
+    <div class="dont"><h4>❌ Foul</h4><ul>
+      <li>Reaching in and hitting an arm or body instead of the ball.</li>
+      <li>Pushing, shoving, holding, or grabbing.</li>
+      <li>Hitting a shooter's arm or body.</li>
+    </ul></div>
+  </div>
+  <h4 class="sub-h">On offense</h4>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Protect the ball with your body.</li>
+      <li>Drive hard to the basket. Light bumps happen.</li>
+      <li>Play aggressive, but stay balanced and in control.</li>
+    </ul></div>
+    <div class="dont"><h4>❌ Foul</h4><ul>
+      <li>Pushing off a defender to get open or to shoot.</li>
+      <li>Running over a defender who is already set in front of you.</li>
+      <li>Swinging your elbows or holding on to a defender.</li>
+    </ul></div>
+  </div>
+  <p class="fine">It's a fine line, and the ref makes the call. We'll practice what's OK and what's not at practice. Play hard, but not rough.</p>
+  <p class="fine">Refs miss calls sometimes. It's frustrating, but don't yell or stomp. Keep playing, and talk to your coaches. They'll handle it with the refs.</p>
+  <p class="then"><b>What happens next?</b></p>
+  <ul>
+    <li><strong>Foul on a player who is shooting:</strong> free throws (see the next page).</li>
+    <li><strong>Any other foul:</strong> the team that was fouled throws the ball in from out of bounds.</li>
+  </ul>
+  <details class="more"><summary>Want more? Charge vs. block</summary>
+    <p><strong>Charge:</strong> A dribbler runs into a defender who got to a spot first and set their feet. The foul is on the dribbler.</p>
+    <p><strong>Block:</strong> A defender slides in late or moves into the dribbler. The foul is on the defender.</p>
+    <p>Tip: get to your spot early and plant both feet.</p>
+  </details>
+  <p class="hook">🧠 Remember it: Move your feet, don't reach! Play hard, not rough.</p>
+</article>
+<nav class="pager" aria-label="Move between parts"><a class="btn ghost" href="#part-moving">← Part 1: Moving With the Ball</a><span class="pos">Part 2 of 6</span><a class="btn primary" href="#part-ft">Part 3: Free Throws →</a></nav>
+</div>
+<div class="page wrap" id="page-ft" data-page="ft" hidden>
+<div class="part" id="part-ft">
+  <h2>🎯 Part 3: Free Throws</h2>
+  <p>Big 5 rule #5. This is what happens after a foul on a shooter.</p>
+</div>
+
+<article class="rule" id="freethrows" aria-labelledby="ft-h">
+  <header><span class="num">5</span><h3 id="ft-h">Free Throws</h3><span class="badge"><b>⭐</b> Our league rule inside</span></header>
+  <p class="big">After some fouls, the shooter gets free shots. Nobody can guard them!</p>
+  <p>Each free throw is worth <strong>1 point</strong>. The shooter stands behind the free-throw line.</p>
+  <h4 class="sub-h">How many free throws?</h4>
+  <div class="chips">
+    <div class="chip"><div class="n">2</div><p>Fouled while shooting a 2-pointer and missed.</p></div>
+    <div class="chip"><div class="n">3</div><p>Fouled while shooting a 3-pointer and missed.</p></div>
+    <div class="chip"><div class="n">1</div><p>Shot went in AND you were fouled. The basket counts, plus 1 free throw.</p></div>
+  </div>
+  <h4 class="sub-h">⭐ Our league rule: stay on the block!</h4>
+  <p>On a free throw, players lined up along the lane stay on their <strong>block</strong> (their spot) until the ball <strong>touches the rim</strong>. Not when the shooter lets go. When the ball touches the rim!</p>
+  <div class="pair">
+    <div data-scene="FT1"></div>
+    <div data-scene="FT2"></div>
+  </div>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Wait on your block while the ball is in the air.</li>
+      <li>Go for the rebound as soon as the ball touches the rim.</li>
+      <li>Shooter: stay behind the line until the ball touches the rim.</li>
+    </ul></div>
+    <div class="dont"><h4>❌ Not OK</h4><ul>
+      <li>Leaving the block when the shooter lets go.</li>
+      <li>Leaning or stepping into the lane early.</li>
+      <li>Shooter stepping over the line early.</li>
+    </ul></div>
+  </div>
+  <p class="hook">🧠 Remember it: Rim first, then go!</p>
+  <p class="then"><b>What happens if someone goes early:</b> The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the play starts over.</p>
+</article>
+<nav class="pager" aria-label="Move between parts"><a class="btn ghost" href="#part-fouls">← Part 2: Fouls</a><span class="pos">Part 3 of 6</span><a class="btn primary" href="#league">Part 4: Our League Rules →</a></nav>
+</div>
+<div class="page wrap" id="page-league" data-page="league" hidden>
+<div class="part" id="league">
+  <h2>⭐ Part 4: Our League's Special Rules</h2>
+  <p>These rules are special to OUR league. Other leagues might do things differently, so pay attention!</p>
+</div>
+
+<article class="rule league" id="half" aria-labelledby="half-h">
+  <header><span class="num">6</span><h3 id="half-h">Half-Court Defense</h3><span class="badge"><b>⭐</b> Our league</span></header>
+  <p class="big">Most of the game, wait in your half. Guard the ball after it crosses half court.</p>
+  <div class="pair">
+    <div data-scene="HC1"></div>
+    <div data-scene="HC2"></div>
+  </div>
+  <div class="dd">
+    <div class="do"><h4>✅ OK</h4><ul>
+      <li>Wait in your half while the offense brings the ball up.</li>
+      <li>Start guarding when the ball crosses half court.</li>
+    </ul></div>
+    <div class="dont"><h4>❌ Not OK</h4><ul>
+      <li>Running past half court to guard the dribbler before the ball crosses.</li>
+    </ul></div>
+  </div>
+  <p class="hook">🧠 Remember it: Half court means half court. Wait at the line!</p>
+  <p class="then"><b>What happens if someone does it early:</b> The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the play starts over.</p>
+</article>
+
+<article class="rule league" id="press" aria-labelledby="press-h">
+  <header><span class="num">7</span><h3 id="press-h">No Pressing (Until the End)</h3><span class="badge"><b>⭐</b> Our league</span></header>
+  <p class="big">A press is guarding the other team before they cross half court. We can't press until the last 4 minutes, and only if the score allows it.</p>
+  <p>When you press, you chase the ball in the half of the court that is <strong>far from the basket you're defending</strong>. The picture shows what it looks like.</p>
+  <div class="solo"><div data-scene="PR1"></div></div>
+  <h4 class="sub-h">You can press only if BOTH of these are true:</h4>
+  <ul>
+    <li>✅ There are <strong>4 minutes or less</strong> left in the game.</li>
+    <li>✅ Your team is <strong>losing, tied, or ahead by less than 10 points</strong>.</li>
+  </ul>
+  <table class="tbl">
+    <thead><tr><th>Time left</th><th>Score</th><th>Can you press?</th></tr></thead>
+    <tbody>
+      <tr><td>12 minutes</td><td>Any score</td><td class="n">No</td></tr>
+      <tr><td>3 minutes</td><td>Behind by 8</td><td class="y">Yes</td></tr>
+      <tr><td>3 minutes</td><td>Ahead by 6</td><td class="y">Yes</td></tr>
+      <tr><td>3 minutes</td><td>Ahead by 12</td><td class="n">No</td></tr>
+    </tbody>
+  </table>
+  <div class="widget" id="presscheck">
+    <h4>🧪 Try it: Can we press?</h4>
+    <p>Pick how much time is left and move the slider to change the score.</p>
+    <div class="seg" role="group" aria-label="Time left">
+      <button type="button" data-time="early" aria-pressed="true">More than 4 minutes left</button>
+      <button type="button" data-time="late" aria-pressed="false">4 minutes or less left</button>
+    </div>
+    <label class="slider-row"><span class="lead"></span>
+      <input type="range" min="-20" max="20" value="0" aria-label="Score difference: negative means we are behind, positive means we are ahead">
+    </label>
+    <div class="result info" aria-live="polite"></div>
+  </div>
+  <p class="hook">🧠 Remember it: Last 4 minutes, and not ahead by 10!</p>
+  <p class="then"><b>What happens if someone presses too early:</b> The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the play starts over.</p>
+</article>
+
+<article class="rule league" id="outside" aria-labelledby="out-h">
+  <header><span class="num">8</span><h3 id="out-h">Only 2 Outside the 3-Point Line</h3><span class="badge"><b>⭐</b> Our league</span></header>
+  <p class="big">When we play half-court defense, only 2 defenders can be outside the 3-point line at one time.</p>
+  <ul>
+    <li>A foot on the line counts as <strong>outside</strong>.</li>
+    <li>To be <strong>inside</strong>, both feet must be inside the line.</li>
+    <li>Everyone else stays inside, near the basket.</li>
+  </ul>
+  <div class="pair">
+    <div data-scene="OS1"></div>
+    <div data-scene="OS2"></div>
+  </div>
+  <h4 class="sub-h">The exception: steal it!</h4>
+  <p>A defender who starts with <strong>both feet inside</strong> the line can step outside to <strong>intercept a pass</strong> or <strong>grab a loose ball</strong>. The ball has to be in the air or loose when they start. After the play, get back inside.</p>
+  <div class="solo"><div data-scene="OS3"></div></div>
+  <div class="widget">
+    <h4>🧪 Try it: Move the defenders</h4>
+    <p>Drag the black defenders (or tap one and use the arrow keys). Can you break the rule? Then press <strong>Throw a pass</strong> to see the exception.</p>
+    <div id="arctry"></div>
+  </div>
+  <p class="hook">🧠 Remember it: Two outside. Everyone else stays in. Unless the ball is up for grabs!</p>
+  <p class="then"><b>What happens if a 3rd defender goes out:</b> The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the play starts over.</p>
+</article>
+<nav class="pager" aria-label="Move between parts"><a class="btn ghost" href="#part-ft">← Part 3: Free Throws</a><span class="pos">Part 4 of 6</span><a class="btn primary" href="#basics">Part 5: Quick Basics →</a></nav>
+</div>
+<div class="page wrap" id="page-basics" data-page="basics" hidden>
+<div class="part" id="basics">
+  <h2>📘 Part 5: Quick Basics</h2>
+  <p>A few more things every player should know.</p>
+</div>
+
+<div class="basics">
+  <article class="rule" id="basics-scoring" aria-labelledby="sc-h">
+    <header><h3 id="sc-h">🏀 Scoring</h3></header>
+    <p class="big">1 point, 2 points, or 3 points.</p>
+    <div data-scene="SC"></div>
+    <ul>
+      <li><strong>Free throw:</strong> 1 point</li>
+      <li><strong>Inside the 3-point line:</strong> 2 points</li>
+      <li><strong>Both feet behind the 3-point line:</strong> 3 points</li>
+    </ul>
+    <p>If your foot is on the line when you shoot, it's only 2 points.</p>
+  </article>
+  <article class="rule" id="basics-oob" aria-labelledby="oob-h">
+    <header><h3 id="oob-h">🚧 Out of Bounds</h3></header>
+    <p class="big">Touch the line, and you're out.</p>
+    <p>If you or the ball touch the boundary line or the floor outside it, the ball is out of bounds.</p>
+    <p>The team that did <strong>NOT</strong> touch it last gets the ball.</p>
+    <p class="hook">🧠 Last touch loses it!</p>
+  </article>
+  <article class="rule" id="basics-overback" aria-labelledby="ob-h">
+    <header><h3 id="ob-h">↩️ Over-and-Back</h3></header>
+    <p class="big">Once you cross half court, you can't go back.</p>
+    <p>After your team brings the ball across the half-court line, you can't dribble or pass it back over the line.</p>
+    <div class="pair">
+      <div data-scene="OB1"></div>
+      <div data-scene="OB2"></div>
+    </div>
+    <p class="then"><b>What happens:</b> It's a turnover. The other team gets the ball.</p>
+  </article>
+  <article class="rule" id="basics-poss" aria-labelledby="poss-h">
+    <header><h3 id="poss-h">➡️ Who Gets the Ball?</h3></header>
+    <p class="big">When two players grab the ball at the same time, the teams take turns.</p>
+    <p>This is called a <strong>tie-up</strong>. Instead of a jump ball, the <strong>possession arrow</strong> at the scorer's table points to the team whose turn it is. After they get the ball, the arrow flips.</p>
+    <p class="hook">🧠 Take turns!</p>
+  </article>
+</div>
+<nav class="pager" aria-label="Move between parts"><a class="btn ghost" href="#league">← Part 4: Our League Rules</a><span class="pos">Part 5 of 6</span><a class="btn primary" href="#quiz-top">Part 6: The Quiz →</a></nav>
+</div>
+<div class="page wrap" id="page-quiz" data-page="quiz" hidden>
+<div class="part" id="quiz-top">
+  <h2>🧠 Part 6: Test Yourself</h2>
+  <p>How many rules can you get right?</p>
+</div>
+
+<section class="quiz" id="quiz" aria-label="Rules quiz"></section>
+<nav class="pager" aria-label="Move between parts"><a class="btn ghost" href="#basics">← Part 5: Quick Basics</a><span class="pos">Part 6 of 6</span><span></span></nav>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by Coach for the team. 🏀 Rules can be different in other leagues.</p>
+    <p>Questions? Ask Coach!</p>
+    <button type="button" class="btn js-up">⬆ Back to the top</button>
+  </div>
+</footer>
+
+<section id="cheatsheet" aria-label="Printable cheat sheet">
+  <h1>Magic Basketball Rules Cheat Sheet</h1>
+  <h2>The Big 5</h2>
+  <ul>
+    <li><strong>Traveling:</strong> Dribble to move. Pivot on one foot (it stays planted). When you pick up the ball you may take up to 2 steps to shoot or pass.</li>
+    <li><strong>Double dribble:</strong> Once you stop dribbling you can't start again.</li>
+    <li><strong>3 seconds:</strong> On offense, don't stay in the lane 3 seconds in a row. Step out with both feet.</li>
+    <li><strong>Fouls:</strong> Play the ball, not the body. Contact is part of the game. It's HOW you use your body that matters. Reaching in, pushing, holding, hitting a shooter, pushing off, and running over a set defender are fouls. A foul on a shooter means free throws. Other fouls: the team that was fouled throws the ball in.</li>
+    <li><strong>Free throws:</strong> 1 point each. Miss a 2-pointer: 2 shots. Miss a 3-pointer: 3 shots. Make it and get fouled: the basket counts plus 1 shot.</li>
+  </ul>
+  <h2>⭐ Our League Rules</h2>
+  <ul>
+    <li><strong>Half-court defense:</strong> Wait in your half. Guard the ball after it crosses half court.</li>
+    <li><strong>No press until the last 4 minutes,</strong> and only if your team is losing, tied, or ahead by less than 10.</li>
+    <li><strong>Only 2 defenders outside the 3-point line.</strong> A foot on the line is outside. If you start with both feet inside, you may step out to intercept a pass or grab a loose ball.</li>
+    <li><strong>Free throws:</strong> Stay on the block until the ball touches the rim.</li>
+    <li>If a league rule is broken, the ref gives a warning first. If it keeps happening, the ref blows the whistle and the play starts over.</li>
+  </ul>
+  <h2>Quick Basics</h2>
+  <ul>
+    <li><strong>Scoring:</strong> Free throw 1, inside the 3-point line 2, both feet behind it 3.</li>
+    <li><strong>Out of bounds:</strong> The team that did NOT touch it last gets the ball.</li>
+    <li><strong>Over-and-back:</strong> Once you cross half court you can't go back over it.</li>
+    <li><strong>Tie-up:</strong> The possession arrow decides. Teams take turns.</li>
+  </ul>
+  <p class="small">Take the quiz online to test yourself!</p>
+</section>
+
+<script>
+const ARC={cx:250,cy:52.5,r:197.5,l:52.5,rt:447.5};
+const C={floor:'#F3E2BD',paint:'#CFE3F5',line:'#1B2A41',off:'#0077C0',def:'#16202E',ok:'#17703A',bad:'#C62828',warn:'#B35C00',ink:'#0B1B33',gold:'#FFC72C'};
+const rad=d=>d*Math.PI/180;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const f1=n=>(Math.round(n*10)/10).toString();
+
+function insideArc(x,y,pad){
+  if(y<=ARC.cy)return x-pad>=ARC.l&&x+pad<=ARC.rt;
+  return Math.hypot(x-ARC.cx,y-ARC.cy)+pad<=ARC.r;
+}
+
+function courtMarkup(){
+  const L=C.line;
+  return `<rect width="500" height="640" fill="${C.floor}"/>`+
+  `<rect x="190" y="0" width="120" height="190" fill="${C.paint}" stroke="${L}" stroke-width="3"/>`+
+  `<path d="M190 190A60 60 0 0 0 310 190" fill="none" stroke="${L}" stroke-width="3"/>`+
+  `<path d="M190 190A60 60 0 0 1 310 190" fill="none" stroke="${L}" stroke-width="3" stroke-dasharray="8 7"/>`+
+  `<path d="M${ARC.l} 0V${ARC.cy}A${ARC.r} ${ARC.r} 0 0 0 ${ARC.rt} ${ARC.cy}V0" fill="none" stroke="${L}" stroke-width="3.5"/>`+
+  `<rect x="178" y="70" width="12" height="10" fill="${L}"/><rect x="310" y="70" width="12" height="10" fill="${L}"/>`+
+  `<path d="M180 110h10M180 140h10M180 170h10M310 110h10M310 140h10M310 170h10" stroke="${L}" stroke-width="2.5"/>`+
+  `<line x1="220" y1="40" x2="280" y2="40" stroke="#5A5A5A" stroke-width="5"/>`+
+  `<line x1="250" y1="40" x2="250" y2="44" stroke="#E4572E" stroke-width="3"/>`+
+  `<circle cx="250" cy="52.5" r="9" fill="none" stroke="#E4572E" stroke-width="3.5"/>`+
+  `<line x1="0" y1="470" x2="500" y2="470" stroke="${L}" stroke-width="4"/>`+
+  `<circle cx="250" cy="470" r="60" fill="none" stroke="${L}" stroke-width="3"/>`+
+  `<text x="12" y="461" font-size="13" font-weight="800" fill="${L}" opacity=".75">HALF-COURT LINE</text>`+
+  `<rect x="2" y="2" width="496" height="636" fill="none" stroke="${L}" stroke-width="4"/>`;
+}
+const COURT=courtMarkup();
+const PLAIN=`<rect width="500" height="640" fill="${C.floor}"/>`;
+
+function at(k,t){
+  if(t<=k[0][0])return k[0].slice(1);
+  for(let i=1;i<k.length;i++){
+    if(t<=k[i][0]){
+      const a=k[i-1],b=k[i],d=b[0]-a[0],f=d>0?(t-a[0])/d:1,r=[];
+      for(let j=1;j<Math.max(a.length,b.length);j++){const av=a[j]??0,bv=b[j]??av;r.push(av+(bv-av)*f);}
+      return r;
+    }
+  }
+  return k[k.length-1].slice(1);
+}
+
+function lines(s,x,y,size,extra){
+  const parts=String(s).split('\n');
+  return parts.map((p,i)=>`<tspan x="${f1(x)}" dy="${i?size*1.15:0}">${esc(p)}</tspan>`).join('');
+}
+
+function drawItem(it,t){
+  switch(it.k){
+    case 'pl':{
+      const [x,y]=at(it.p,t),rr=it.r||16,fill=it.s==='o'?C.off:C.def;
+      let g=`<g transform="translate(${f1(x)} ${f1(y)})">`;
+      if(it.ring&&t>=it.ring[0]&&(it.ring[2]===undefined||t<=it.ring[2]))g+=`<circle r="${rr+9}" fill="none" stroke="${it.ring[1]}" stroke-width="4.5"/>`;
+      g+=`<circle r="${rr}" fill="${fill}" stroke="${it.s==='o'?'#fff':'#C4CED4'}" stroke-width="2.5"${it.alpha?` opacity="${it.alpha}"`:''}/>`;
+      if(it.n!=='')g+=`<text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${esc(it.n)}</text>`;
+      return g+'</g>';
+    }
+    case 'fig':return drawFig(it,t);
+    case 'ball':{
+      const [x,y]=it.f?it.f(t):at(it.p,t),R=(it.r||8)/8;
+      let s=1,rip='';
+      const b=(it.bounce||[]).find(w=>t>=w[0]&&t<=w[1]);
+      if(b){const ph=Math.abs(Math.sin(t*Math.PI*3.2));s=1+0.55*ph;rip=`<circle r="${f1(9+13*(1-ph))}" fill="none" stroke="#7a3e00" stroke-opacity="${(0.5*(1-ph)).toFixed(2)}" stroke-width="2"/>`;}
+      return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${(s*R).toFixed(2)})">${rip}<circle r="8" fill="#F28C28" stroke="#7a3e00" stroke-width="1.8"/><path d="M-8 0H8M0-8V8" stroke="#7a3e00" stroke-width="1.2" fill="none"/></g>`;
+    }
+    case 'ft':{
+      const [x,y,r]=at(it.p,t),f=it.c==='pivot'?C.gold:it.c==='bad'?C.bad:C.off;
+      return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(r||0)})"><ellipse rx="7.5" ry="13.5" fill="${f}" stroke="#fff" stroke-width="2.5"/><path d="M-3.5 -5H3.5M-3.5 0H3.5M-3.5 5H3.5" stroke="${it.c==='pivot'?C.ink:'#fff'}" stroke-width="1.6" opacity=".85"/></g>`;
+    }
+    case 'tx':{
+      let s=it.s,col=it.c||C.ink;
+      if(typeof s!=='string'){
+        let cur=null;
+        for(const e of s)if(t>=e[0])cur=e;
+        if(!cur||!cur[1])return '';
+        s=cur[1];col=cur[2]||it.c||C.ink;
+      }
+      const [x,y]=it.p?at(it.p,t):[it.x,it.y],z=it.z||19;
+      return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${it.a||'middle'}" font-size="${z}" font-weight="800" fill="${col}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${lines(s,x,y,z)}</text>`;
+    }
+    case 'bu':{
+      const c=it.c||C.bad,z=it.z||17,rows=String(it.s).split('\n'),w=Math.max(...rows.map(r=>r.length))*z*0.62+30,h=rows.length*z*1.2+16;
+      return `<g transform="translate(${f1(it.x)} ${f1(it.y)}) rotate(-4)"><rect x="${f1(-w/2)}" y="${f1(-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="12" fill="${c}" stroke="#fff" stroke-width="3"/><text text-anchor="middle" font-size="${z}" font-weight="900" fill="#fff" y="${f1(-h/2+z+4)}">${lines(it.s,0,0,z)}</text></g>`;
+    }
+    case 'raw':return typeof it.svg==='function'?it.svg(t):it.svg;
+  }
+  return '';
+}
+
+class Scene{
+  constructor(d,host,o){
+    o=o||{};
+    this.d=d;this.quiz=!!o.quiz;this.rev=!this.quiz;this.dur=d.dur||0;this.t=this.dur;this.raf=0;this.playing=false;
+    const v=d.view||[0,0,500,380],moving=this.dur>0;
+    host.classList.add('scene-card');
+    host.innerHTML=`<div class="verdict"></div>`+
+      `<svg viewBox="${v.join(' ')}" role="img" aria-label="${esc((this.quiz&&d.altq)||d.alt||'')}" focusable="false">${d.bg||(d.plain?PLAIN:COURT)}<g class="dyn"></g></svg>`+
+      (moving?`<div class="ctl"><button type="button" class="play">▶ Play</button><input class="scrub" type="range" min="0" max="${Math.round(this.dur*100)}" value="${Math.round(this.dur*100)}" aria-label="Move through the animation"></div>`:'')+
+      `<p class="cap" aria-live="polite"></p>`;
+    this.host=host;
+    this.dyn=host.querySelector('.dyn');
+    this.vd=host.querySelector('.verdict');
+    this.cap=host.querySelector('.cap');
+    this.btn=host.querySelector('.play');
+    this.scrub=host.querySelector('.scrub');
+    if(this.btn){
+      this.btn.addEventListener('click',()=>this.play());
+      this.scrub.addEventListener('input',()=>{this.pause();this.t=this.scrub.value/100;this.draw();});
+    }
+    this.draw();
+  }
+  draw(){
+    const t=this.t,out=[];
+    for(const it of this.d.items){
+      if(it.rev&&!this.rev)continue;
+      const v=it.vis||[0,1e9];
+      if(t<v[0]||t>v[1])continue;
+      out.push(drawItem(it,t));
+    }
+    this.dyn.innerHTML=out.join('');
+    if(this.scrub)this.scrub.value=Math.round(t*100);
+    if(this.rev){
+      const v=this.d.verdict;
+      this.vd.className='verdict '+(v?v[0]:'info');
+      this.vd.textContent=v?v[1]:'';
+      this.vd.style.display=v?'':'none';
+      let c='';
+      for(const e of this.d.caps||[])if(t>=e[0])c=e[1];
+      this.cap.textContent=c;
+    }else{
+      this.vd.className='verdict q';
+      this.vd.textContent='👀 What\'s the call?';
+      this.cap.textContent=this.dur?'Press Play to watch what happens.':'Look closely at the picture.';
+    }
+    if(this.btn&&!this.playing)this.btn.textContent=t>=this.dur-0.02?'↻ Replay':'▶ Play';
+  }
+  play(){
+    if(this.playing){this.pause();return;}
+    if(this.t>=this.dur-0.02)this.t=0;
+    this.playing=true;this.btn.textContent='⏸ Pause';
+    let last=null;
+    const step=ts=>{
+      if(!this.playing)return;
+      if(last===null)last=ts;
+      this.t=Math.min(this.dur,this.t+(ts-last)/1000*(this.d.rate||1));last=ts;
+      this.draw();
+      if(this.t>=this.dur){this.pause();return;}
+      this.raf=requestAnimationFrame(step);
+    };
+    this.raf=requestAnimationFrame(step);
+  }
+  pause(){
+    this.playing=false;cancelAnimationFrame(this.raf);
+    if(this.btn)this.btn.textContent=this.t>=this.dur-0.02?'↻ Replay':'▶ Play';
+  }
+  reveal(){this.rev=true;this.pause();this.t=this.dur;this.draw();}
+  restart(){if(this.dur){this.t=0;this.playing=false;this.play();}}
+}
+
+const RG={head:13,neck:5,torso:46,ua:25,fa:24,th:36,sh:36,ft:11,ank:3.6};
+const FL=306;
+const sinD=a=>Math.sin(rad(a));
+const cosD=a=>Math.cos(rad(a));
+
+function figJ(v,d,fl){
+  const [x,lift,lean,ua1,fa1,ua2,fa2,t1,s1,t2,s2]=v;
+  const dn=(p,L,a)=>[p[0]+d*L*sinD(a),p[1]+L*cosD(a)];
+  const up=(p,L,a)=>[p[0]+d*L*sinD(a),p[1]-L*cosD(a)];
+  const leg=(t,s)=>{const k=dn([0,0],RG.th,t);return {k,a:dn(k,RG.sh,s)};};
+  const l1=leg(t1,s1),l2=leg(t2,s2);
+  const hy=fl-RG.ank-Math.max(l1.a[1],l2.a[1])-lift;
+  const hip=[x,hy];
+  const ofs=p=>[hip[0]+p[0],hip[1]+p[1]];
+  const toe=(a,s)=>[a[0]+d*RG.ft*sinD(s+90),a[1]+RG.ft*cosD(s+90)];
+  const k1=ofs(l1.k),a1=ofs(l1.a),k2=ofs(l2.k),a2=ofs(l2.a);
+  const sh=up(hip,RG.torso-3,lean),nk=up(hip,RG.torso,lean),hd=up(hip,RG.torso+RG.neck+RG.head,lean);
+  const e1=dn(sh,RG.ua,ua1),h1=dn(e1,RG.fa,fa1),e2=dn(sh,RG.ua,ua2),h2=dn(e2,RG.fa,fa2);
+  return {hip,k:[k1,k2],a:[a1,a2],t:[toe(a1,s1),toe(a2,s2)],sh,nk,hd,e:[e1,e2],h:[h1,h2],lift};
+}
+
+function figPose(it,t){
+  const v=at(it.p,t);
+  return it.adj?it.adj(t,v):v;
+}
+
+function figNow(it,t){return figJ(figPose(it,t),it.d||1,FL);}
+
+function drawFig(it,t){
+  const J=figNow(it,t),col=it.s==='d'?C.def:C.off;
+  const pl=(pts,w)=>`<polyline points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const d=it.d||1,lift=Math.max(0,J.lift);
+  const shadow=`<ellipse cx="${f1(J.hip[0])}" cy="${FL+3}" rx="${f1(Math.max(12,28-lift*0.25))}" ry="4" fill="#000" opacity="${(0.16-Math.min(lift,40)*0.002).toFixed(2)}"/>`;
+  const far=`<g opacity=".5">${pl([J.hip,J.k[1],J.a[1],J.t[1]],5.5)}${pl([J.sh,J.e[1],J.h[1]],5)}</g>`;
+  const torso=pl([J.hip,J.nk],8);
+  const head=`<circle cx="${f1(J.hd[0])}" cy="${f1(J.hd[1])}" r="${RG.head}" fill="${col}" stroke="#fff" stroke-width="2"/><circle cx="${f1(J.hd[0]+d*4.5)}" cy="${f1(J.hd[1]-1.5)}" r="1.9" fill="#fff"/>`;
+  const near=pl([J.hip,J.k[0],J.a[0],J.t[0]],6)+pl([J.sh,J.e[0],J.h[0]],5.5);
+  return `<g${it.alpha?` opacity="${it.alpha}"`:''}>${shadow}${far}${torso}${head}${near}</g>`;
+}
+
+const offB=(p,f)=>f===1?RG.th*sinD(p[5])+RG.sh*sinD(p[6]):RG.th*sinD(p[7])+RG.sh*sinD(p[8]);
+
+function GB(d,x0,pose,t0){
+  const o={d,t:t0||0,x:x0,p:pose,keys:[[t0||0,x0,0,...pose]],marks:[]};
+  o.seg=(dt,p,f,opt,name)=>{
+    opt=opt||{};
+    o.t+=dt;
+    const nx=f?o.x+d*(offB(o.p,f)-offB(p,f)):o.x+(opt.dx||0);
+    o.keys.push([o.t,nx,opt.l||0,...p]);
+    if(name)o.marks.push([o.t,name]);
+    o.x=nx;o.p=p;
+    return o;
+  };
+  o.hold=(dt,f)=>o.seg(dt,o.p,f||1);
+  return o;
+}
+
+function runPoses(a,arms){
+  const A=arms||{},f2=A.f2||[45,100],b2=A.b2||[-35,30],a1=A.a1||[20,65],f1_=A.f1||a1,b1=A.b1||a1,lean=A.lean===undefined?14:A.lean;
+  const mk=(a1_,a2_,legs)=>[lean,...a1_,...a2_,...legs];
+  return {
+    C1:mk(b1,f2,[28*a,12*a,-12*a,-85*a]),
+    L1:mk(f1_,b2,[-22*a,-30*a,38*a,8*a]),
+    C2:mk(f1_,b2,[-12*a,-85*a,28*a,12*a]),
+    L2:mk(b1,f2,[38*a,8*a,-22*a,-30*a]),
+  };
+}
+const RUN_SEQ=[['L1',1,'s'],['C2',2,'g'],['L2',2,'s'],['C1',1,'g']];
+function runSegs(b,P,n,stance,gap){
+  for(let i=0;i<n;i++){
+    const e=RUN_SEQ[(b.i||0)%4];
+    b.seg(e[2]==='s'?stance:gap,P[e[0]],e[1],null,e[0]);
+    b.i=(b.i||0)+1;
+  }
+  return b;
+}
+
+function armAdj(A1,A2,drib){
+  return (t,v)=>{
+    const a=at(A1,t);
+    v[3]=a[0];v[4]=a[1];
+    if(A2){const b=at(A2,t);v[5]=b[0];v[6]=b[1];}
+    for(const w of drib||[]){
+      if(t>=w[0]&&t<w[1]){
+        const u=((t-w[0])/w[2])%1,pf=u<0.3?Math.sin(Math.PI*u/0.3):0;
+        v[3]-=12*pf;v[4]-=60*pf;
+        break;
+      }
+    }
+    return v;
+  };
+}
+
+const FIG=(s,keys,o)=>Object.assign({k:'fig',s,p:keys,d:1},o||{});
+const handOf=(F,t,i)=>figNow(F,t).h[i||0];
+const heldAt=(F,t)=>{const J=figNow(F,t);return [(J.h[0][0]+J.h[1][0])/2+(F.d||1)*2,(J.h[0][1]+J.h[1][1])/2-5];};
+const lerp=(a,b,s)=>a+(b-a)*s;
+const BR=13;
+
+function dribBall(F,w){
+  const t0=w[0],P=w[2];
+  return t=>{
+    const u=((t-t0)/P)%1,h=handOf(F,t,0),fy=FL-BR-1;
+    const top=h[1]+BR+2;
+    if(u<0.15)return [h[0]+5,top];
+    const tr=t-(u-0.15)*P,hr=handOf(F,tr,0),y0=hr[1]+BR+2;
+    if(u<0.5){const s=(u-0.15)/0.35;return [h[0]+5,lerp(y0,fy,s*s)];}
+    const s=(1-u)/0.5;
+    return [h[0]+5,lerp(top,fy,s*s)];
+  };
+}
+function seqBall(list){
+  return t=>{
+    for(const e of list)if(t<e[0])return e[1](t);
+    return list[list.length-1][1](t);
+  };
+}
+function blendBall(t0,dur,fromFn,toFn){
+  return t=>{
+    const s=Math.min(1,Math.max(0,(t-t0)/dur)),a=fromFn(t),b=toFn(t);
+    return [lerp(a[0],b[0],s),lerp(a[1],b[1],s)];
+  };
+}
+function flyBall(t0,t1,p0,p1,arch){
+  return t=>{
+    const s=Math.min(1,Math.max(0,(t-t0)/(t1-t0)));
+    return [lerp(p0[0],p1[0],s),lerp(p0[1],p1[1],s)-arch*4*s*(1-s)];
+  };
+}
+function dropBall(t0,t1,x,y0,y1){
+  return t=>{
+    const s=Math.min(1,Math.max(0,(t-t0)/(t1-t0)));
+    return [x,lerp(y0,y1,s*s)];
+  };
+}
+const BALLFN=(f,o)=>Object.assign({k:'ball',f,r:BR},o||{});
+
+const RIM=[456,84];
+function stageBg(hoop){
+  let s=`<rect width="500" height="330" fill="#EAF2FA"/>`+
+    `<rect y="${FL}" width="500" height="24" fill="${C.floor}"/>`+
+    `<line x1="0" y1="${FL}" x2="500" y2="${FL}" stroke="${C.line}" stroke-width="3"/>`;
+  if(hoop){
+    const y=RIM[1];
+    s+=`<rect x="486" y="${y-2}" width="8" height="${FL-y+2}" fill="#9AA5B1"/>`+
+      `<rect x="474" y="${y-40}" width="7" height="78" rx="2" fill="#fff" stroke="#5A5A5A" stroke-width="2.5"/>`+
+      `<line x1="481" y1="${y}" x2="488" y2="${y}" stroke="#5A5A5A" stroke-width="3"/>`+
+      `<path d="M442 ${y+2}L449 ${y+30}M452 ${y+2}L454 ${y+30}M462 ${y+2}L459 ${y+30}M471 ${y+2}L465 ${y+30}M445 ${y+12}H468M448 ${y+21}H465" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".9"/>`+
+      `<line x1="440" y1="${y}" x2="473" y2="${y}" stroke="#E4572E" stroke-width="4.5" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+
+const stepMark=(F,t0,foot,n)=>RAW(t=>{
+  if(t<t0)return '';
+  const J=figNow(F,t0),a=J.a[foot-1];
+  return `<g><circle cx="${f1(a[0])}" cy="${FL+13}" r="10.5" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/><text x="${f1(a[0])}" y="${FL+18}" text-anchor="middle" font-size="14" font-weight="900" fill="${C.ink}">${n}</text></g>`;
+});
+
+const O=(n,p,x)=>Object.assign({k:'pl',s:'o',n,p},x||{});
+const D=(n,p,x)=>Object.assign({k:'pl',s:'d',n,p},x||{});
+const BL=(p,x)=>Object.assign({k:'ball',p},x||{});
+const TX=(x,y,s,o)=>Object.assign({k:'tx',x,y,s},o||{});
+const BU=(x,y,s,o)=>Object.assign({k:'bu',x,y,s},o||{});
+const RAW=(svg,o)=>Object.assign({k:'raw',svg},o||{});
+const FOOT=(p,o)=>Object.assign({k:'ft',p},o||{});
+const st=(x,y)=>[[0,x,y]];
+const ringAt=(x,y,col)=>RAW(`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="${col}" stroke-width="4.5"/>`,{rev:true});
+const ringFollow=(keys,col,from)=>RAW(t=>{if(t<from)return '';const p=at(keys,t);return `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="25" fill="none" stroke="${col}" stroke-width="4.5"/>`;},{rev:true});
+const spark=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-14L4-5L14-5L6 2L9 12L0 6L-9 12L-6 2L-14-5L-4-5Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/></g>`;
+const tag=(x,y,text,col)=>{const w=text.length*8.2+24;col=col||C.ink;return `<g><rect x="${f1(x-w/2)}" y="${y}" width="${f1(w)}" height="26" rx="13" fill="#fff" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">${text}</text></g>`;};
+const pill=(x,y,w,text,col)=>`<g><rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${x+w/2}" y="${y+21}" text-anchor="middle" font-size="16" font-weight="800" fill="${col}">${text}</text></g>`;
+const HEAD=`<path d="M478 458L478 392" stroke="${C.off}" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-blue)" fill="none"/><text x="466" y="406" text-anchor="end" font-size="13" font-weight="800" fill="${C.ink}" stroke="#fff" stroke-width="4" paint-order="stroke">Offense<tspan x="466" dy="15">heads</tspan><tspan x="466" dy="15">this way</tspan></text>`;
+const DIRARROW=RAW(HEAD);
+const LANEBOX=RAW(`<rect x="191.5" y="1.5" width="117" height="187" fill="none" stroke="#E0A800" stroke-width="5"/><text x="250" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#7A5600" stroke="#fff" stroke-width="3.5" paint-order="stroke">THE LANE</text>`);
+
+function arrow(x1,y1,x2,y2,col,dash){
+  const m=col===C.bad?'ah-red':col===C.warn?'ah-orange':col===C.def?'ah-dark':'ah-blue';
+  return `<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round"${dash?' stroke-dasharray="3 9"':''} marker-end="url(#${m})"/>`;
+}
+
+const P0=[250,330];
+const pivBody=(dx,dy,a)=>[P0[0]+dx+20*Math.cos(rad(-90+a)),P0[1]+dy+20*Math.sin(rad(-90+a))];
+const pivFree=(dx,dy,a)=>[P0[0]+dx+27*Math.cos(rad(-18+a)),P0[1]+dy+27*Math.sin(rad(-18+a))];
+const pivBall=(dx,dy,a)=>[P0[0]+dx+46*Math.cos(rad(-72+a)),P0[1]+dy+46*Math.sin(rad(-72+a))];
+function pivKeys(fn,dx,dy,a0,a1,t0,t1,n,tEnd){
+  const k=[];
+  for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,t=t0+(t1-t0)*i/n,p=fn(dx(i/n),dy(i/n),a);k.push([t,p[0],p[1]]);}
+  k.unshift([0,...fn(dx(0),dy(0),a0)]);
+  k.push([tEnd,...fn(dx(1),dy(1),a1)]);
+  return k;
+}
+const zero=()=>0;
+const slide=f=>f*50;
+const slideY=f=>-f*55;
+const pivLegal=fn=>pivKeys(fn,zero,zero,0,150,0.8,3.0,10,4.0);
+const pivBad=fn=>pivKeys(fn,slide,slideY,0,0,1.0,2.4,6,3.6);
+const PIVOT_SPOT=(dx,dy)=>[P0[0]+dx,P0[1]+dy];
+const PF_BAD=pivBad(PIVOT_SPOT);
+const LEGEND=RAW(`<g><ellipse cx="150" cy="238" rx="7.5" ry="13.5" fill="${C.gold}" stroke="#fff" stroke-width="2.5"/><ellipse cx="150" cy="266" rx="7.5" ry="13.5" fill="${C.off}" stroke="#fff" stroke-width="2.5"/></g>`);
+const LEGEND_TX=[TX(164,243,'= pivot foot',{a:'start',z:11}),TX(164,271,'= other foot',{a:'start',z:11})];
+
+const OS_OFF=[O('1',st(250,312)),O('2',st(95,215)),O('3',st(405,215)),O('4',st(30,40)),O('5',st(250,112)),BL(st(264,308))];
+
+const SCENES={
+TR3:{dur:4.0,view:[130,215,240,190],plain:true,verdict:['ok','✅ LEGAL: pivot foot stays planted'],alt:'Close-up of a player\'s feet. The pivot foot stays in one spot while the other foot swings around it.',
+ items:[
+  RAW(`<path d="M${f1(P0[0]+27*Math.cos(rad(-18)))} ${f1(P0[1]+27*Math.sin(rad(-18)))}A27 27 0 0 0 ${f1(P0[0]+27*Math.cos(rad(132)))} ${f1(P0[1]+27*Math.sin(rad(132)))}" fill="none" stroke="${C.off}" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>`),
+  O('',pivLegal(pivBody),{r:19}),
+  FOOT([[0,...P0,0]],{c:'pivot'}),
+  FOOT(pivLegal(pivFree),{c:'o'}),
+  BL(pivLegal(pivBall)),
+  LEGEND,...LEGEND_TX,
+ ],
+ caps:[[0,'The gold shoe is the pivot foot. It stays planted.'],[0.8,'Spin around on it…'],[3,'The pivot foot never moved. Legal!']]},
+TR4:{dur:3.6,view:[130,215,240,190],plain:true,verdict:['bad','❌ TRAVELING: pivot foot slid'],alt:'Close-up of a player\'s feet. The pivot foot slides across the floor while the player holds the ball.',
+ items:[
+  RAW(t=>{const c=at(PF_BAD,t);return t>1?`<line x1="${P0[0]}" y1="${P0[1]}" x2="${f1(c[0])}" y2="${f1(c[1])}" stroke="${C.bad}" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>`:'';}),
+  O('',pivBad(pivBody),{r:19}),
+  FOOT(PF_BAD,{c:'pivot'}),
+  FOOT(pivBad(pivFree),{c:'o'}),
+  BL(pivBad(pivBall)),
+  LEGEND,...LEGEND_TX,
+  BU(200,375,'TRAVELING!',{vis:[2.4,9],rev:true,z:12}),
+ ],
+ caps:[[0,'The gold shoe is the pivot foot.'],[1,'The player slides the pivot foot across the floor…'],[2.4,'Pivot foot moved. That\'s traveling!']]},
+
+S3A:{dur:4.0,view:[0,0,500,380],verdict:['ok','✅ LEGAL: stepped out in time'],alt:'Top-down court with the lane outlined in gold. A teammate stands in the lane for two seconds, then steps out of the lane.',
+ items:[
+  LANEBOX,
+  O('1',st(250,312)),BL(st(264,308)),
+  D('1',st(222,78)),
+  O('2',[[0,262,108],[2.1,262,108],[2.8,372,113],[4,372,113]]),
+  TX(250,182,[[0.9,'1'],[1.9,'2']],{z:64,c:C.ink,vis:[0,2.5]}),
+  TX(250,352,[[2.6,'Out! The count starts over.',C.ok]],{z:19,vis:[0,9]}),
+ ],
+ caps:[[0,'Player 2 is in the lane. The count starts.'],[2.1,'Step out of the lane before 3 seconds…'],[2.8,'Out in time. Legal!']]},
+S3B:{dur:4.2,view:[0,0,500,380],verdict:['bad','❌ 3 SECONDS in the lane'],alt:'Top-down court with the lane outlined in gold. A teammate stands in the lane while a timer counts one, two, three.',
+ items:[
+  LANEBOX,
+  O('1',st(250,312)),BL(st(264,308)),
+  D('1',st(222,78)),
+  O('2',st(262,108)),
+  TX(250,182,[[0.9,'1'],[1.9,'2'],[2.9,'3']],{z:64,c:C.ink}),
+  BU(392,110,'3 SECONDS!',{vis:[2.9,9],rev:true}),
+ ],
+ caps:[[0,'Player 2 is in the lane. The count starts.'],[2.9,'3 seconds in the lane. Turnover!']]},
+
+FT1:{dur:4.0,view:[0,0,500,330],verdict:['ok','✅ LEGAL: everyone waits for the rim'],alt:'Top-down view of a free throw. Players stay on their spots along the lane until the ball touches the rim, then move in for the rebound.',
+ items:[
+  RAW(`<rect x="174" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="306" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="150" y="92" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="350" y="92" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
+  O('1',st(250,208)),
+  BL([[0,264,200],[0.6,264,200],[1.9,250,60],[2.4,284,96],[4,284,96]]),
+  D('2',[[0,208,75],[1.9,208,75],[2.7,232,96],[4,232,96]]),
+  D('3',[[0,292,75],[1.9,292,75],[2.7,274,88],[4,274,88]]),
+  O('2',[[0,208,110],[1.9,208,110],[2.7,226,114],[4,226,114]]),
+  O('3',[[0,292,110],[1.9,292,110],[2.7,278,116],[4,278,116]]),
+  TX(250,290,[[0.1,'Stay on your block!',C.warn],[1.9,'🔔 Rim touched. GO!',C.ok]],{z:20,rev:true}),
+ ],
+ caps:[[0,'The shooter is at the line. Everyone else stays on their block.'],[0.6,'The ball is in the air. Nobody moves yet!'],[1.9,'The ball touches the rim. Now everyone can go for the rebound!']]},
+FT2:{dur:4.0,view:[0,0,500,330],verdict:['bad','❌ TOO EARLY: left the block before the rim'],alt:'Top-down view of a free throw. One player leaves the block while the ball is still in the air.',
+ items:[
+  RAW(`<rect x="174" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="306" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="150" y="92" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="350" y="92" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
+  O('1',st(250,208)),
+  BL([[0,264,200],[0.6,264,200],[1.9,250,60],[2.4,284,96],[4,284,96]]),
+  D('2',[[0,208,75],[1.9,208,75],[2.7,232,96],[4,232,96]]),
+  D('3',[[0,292,75],[1.9,292,75],[2.7,274,88],[4,274,88]]),
+  O('2',[[0,208,110],[1,208,110],[1.5,236,84],[4,236,84]]),
+  O('3',[[0,292,110],[1.9,292,110],[2.7,278,116],[4,278,116]]),
+  ringFollow([[0,208,110],[1,208,110],[1.5,236,84],[4,236,84]],C.bad,1.1),
+  TX(250,290,[[0.1,'Stay on your block!',C.warn],[1.5,'Too early!',C.bad]],{z:20,vis:[0,1.9],rev:true}),
+  BU(110,150,'TOO\nEARLY!',{vis:[1.5,9],rev:true,z:16}),
+ ],
+ caps:[[0,'The shooter is at the line. Everyone else should stay on their block.'],[1,'A player steps in while the ball is still in the air!'],[1.9,'The ball hasn\'t touched the rim yet. That\'s a violation. The ref warns first, then blows the whistle if it keeps happening.']]},
+
+HC1:{dur:5.4,view:[0,330,500,290],verdict:['ok','✅ LEGAL: wait for the ball to cross half court'],alt:'Top-down view of the middle of the court. Defenders wait on their side of the half-court line. They guard the dribbler only after the ball crosses half court.',
+ items:[
+  DIRARROW,
+  O('2',st(105,545)),O('3',st(395,545)),
+  O('1',[[0,250,592],[2.2,250,515],[3,250,515],[4.4,250,435],[5.4,250,435]]),
+  BL([[0,266,594],[2.2,266,517],[3,266,517],[4.4,266,437],[5.4,266,437]],{bounce:[[0,5.4]]}),
+  D('1',st(120,415)),D('3',st(380,415)),
+  D('2',[[0,250,380],[3.7,250,380],[4.4,250,397],[5.4,250,397]]),
+  TX(250,352,[[0,'Defenders wait on their half…',C.ink],[3.7,'Ball crossed! Now guard it.',C.ok]],{z:18}),
+ ],
+ caps:[[0,'The offense brings the ball up. Defenders wait in their half.'],[3.7,'The ball crosses half court. NOW the defender can guard it!']]},
+HC2:{dur:3.6,view:[0,330,500,290],verdict:['bad','❌ TOO EARLY: guarded before half court'],alt:'Top-down view of the middle of the court. A defender runs past the half-court line to guard the dribbler before the ball crosses half court.',
+ items:[
+  DIRARROW,
+  O('2',st(105,545)),O('3',st(395,545)),
+  O('1',[[0,250,592],[2,250,555],[3.6,250,555]]),
+  BL([[0,266,594],[2,266,557],[3.6,266,557]],{bounce:[[0,3.6]]}),
+  D('1',st(120,415)),D('3',st(380,415)),
+  D('2',[[0,250,410],[0.8,250,410],[2,250,517],[3.6,250,517]]),
+  TX(250,352,[[0,'Defenders should wait on their half…'],[2,'Ball has NOT crossed half court!',C.bad]],{z:18,rev:true}),
+  BU(385,505,'TOO EARLY!',{vis:[2,9],rev:true,z:16}),
+ ],
+ caps:[[0.8,'A defender runs past half court to guard the dribbler.'],[2,'The ball hasn\'t crossed half court yet. The ref warns first, then blows the whistle if it keeps happening.']]},
+
+PR1:{dur:0,view:[0,330,500,290],verdict:['info','🔒 THIS IS A PRESS: only allowed late in the game'],alt:'Top-down view of the middle of the court. Defenders are guarding in the far half of the court, in front of the offense, before the ball crosses half court.',
+ items:[
+  DIRARROW,
+  O('2',st(95,580)),O('3',st(405,580)),O('4',st(185,565)),O('5',st(315,565)),
+  O('1',st(250,592)),BL(st(266,594)),
+  D('1',st(250,520)),D('2',st(150,530)),D('3',st(350,530)),D('4',st(95,525)),D('5',st(405,525)),
+  TX(250,352,'Defenders chase the ball in the FAR half,\nbefore it crosses half court.',{z:17}),
+ ],
+ caps:[[0,'A press means guarding before the offense crosses half court. In our league, this is only allowed in the last 4 minutes (and only if the score allows it).']]},
+
+OS1:{dur:0,view:[0,0,500,345],verdict:['ok','✅ LEGAL: only 2 defenders outside'],alt:'Top-down half court. Five defenders. Exactly two of them are outside the 3-point line. Three are inside.',
+ items:[
+  ...OS_OFF,
+  D('1',st(250,272)),D('3',st(372,256)),
+  D('2',st(145,180)),D('4',st(85,65)),D('5',st(250,152)),
+  ringAt(250,272,'#E07B00'),ringAt(372,256,'#E07B00'),
+  RAW(pill(6,308,204,'Outside the line: 2 ✓',C.ok),{rev:true}),
+ ],
+ caps:[[0,'The orange rings show defenders outside the line. Two is the limit.']]},
+OS2:{dur:0,view:[0,0,500,345],verdict:['bad','❌ NOT LEGAL: 3 defenders outside'],alt:'Top-down half court. Five defenders. Three of them are outside the 3-point line.',altq:'Top-down half court with five offensive and five defensive players. Some defenders are inside the 3-point line and some are outside.',
+ items:[
+  ...OS_OFF,
+  D('1',st(250,272)),D('3',st(372,256)),D('2',st(108,252)),
+  D('4',st(85,65)),D('5',st(250,152)),
+  ringAt(250,272,'#E07B00'),ringAt(372,256,'#E07B00'),ringAt(108,252,C.bad),
+  RAW(pill(6,308,204,'Outside the line: 3 ✗',C.bad),{rev:true}),
+ ],
+ caps:[[0,'Three defenders are outside the line. That\'s one too many!']]},
+OS3:{dur:3.0,view:[0,0,500,345],verdict:['ok','✅ LEGAL: started inside, ball in the air'],alt:'Top-down half court. A pass is in the air. A defender who started with both feet inside the 3-point line steps out and steals the pass.',
+ items:[
+  O('1',st(250,312)),O('2',st(95,215)),O('3',st(405,215)),O('4',st(30,40)),O('5',st(250,112)),
+  D('1',st(250,272)),D('3',st(372,256)),
+  D('2',[[0,160,182],[0.9,160,182],[1.9,138,222],[3,138,222]],{ring:[0.9,C.ok]}),
+  D('4',st(85,65)),D('5',st(250,152)),
+  ringAt(250,272,'#E07B00'),ringAt(372,256,'#E07B00'),
+  BL([[0,264,308],[0.8,264,308],[1.9,152,232],[3,152,232]]),
+  TX(250,26,[[0,'Defender 2 starts with both feet inside.',C.ink],[1.0,'Ball in the air: Defender 2 may step out!',C.ok]],{z:16}),
+ ],
+ caps:[[0,'A pass is thrown. Defender 2 has both feet inside the line.'],[0.9,'The ball is in the air, so Defender 2 can step out to steal it.'],[2,'Good steal. Legal, because Defender 2 started inside!']]},
+
+SC:{dur:0,view:[0,0,500,330],verdict:['info','🏀 How many points?'],alt:'Top-down half court showing a free-throw line worth one point, the area inside the 3-point line worth two points, and the area behind the 3-point line worth three points.',
+ items:[
+  RAW(`<g font-weight="900" text-anchor="middle"><circle cx="250" cy="190" r="19" fill="${C.gold}" stroke="${C.ink}" stroke-width="2.5"/><text x="250" y="198" font-size="22" fill="${C.ink}">1</text><circle cx="120" cy="105" r="21" fill="${C.off}" stroke="#fff" stroke-width="2.5"/><text x="120" y="113" font-size="24" fill="#fff">2</text><circle cx="380" cy="105" r="21" fill="${C.off}" stroke="#fff" stroke-width="2.5"/><text x="380" y="113" font-size="24" fill="#fff">2</text><circle cx="80" cy="255" r="23" fill="${C.ink}" stroke="#fff" stroke-width="2.5"/><text x="80" y="264" font-size="26" fill="#fff">3</text><circle cx="420" cy="255" r="23" fill="${C.ink}" stroke="#fff" stroke-width="2.5"/><text x="420" y="264" font-size="26" fill="#fff">3</text></g>`+tag(250,214,'free throw = 1',C.ink)+tag(120,134,'inside the line = 2',C.off)+tag(380,134,'inside the line = 2',C.off)+tag(110,284,'behind the line = 3',C.ink)+tag(390,284,'behind the line = 3',C.ink)),
+ ],
+ caps:[[0,'Free throw = 1 point. Inside the 3-point line = 2 points. Both feet behind the line = 3 points.']]},
+
+OB1:{dur:4.0,view:[0,330,500,290],verdict:['ok','✅ LEGAL: keep moving forward'],alt:'Top-down view of the middle of the court. A dribbler crosses half court and keeps going toward the basket.',
+ items:[
+  DIRARROW,
+  O('1',[[0,250,592],[3.4,250,400],[4,250,400]]),
+  BL([[0,266,594],[3.4,266,402],[4,266,402]],{bounce:[[0,4]]}),
+  D('1',st(150,392)),
+ ],
+ caps:[[0,'The dribbler brings the ball up.'],[1.9,'Crossing half court…'],[3.4,'Staying in the front court. Legal!']]},
+OB2:{dur:4.2,view:[0,330,500,290],verdict:['bad','❌ OVER-AND-BACK: dribbled back over half court'],alt:'Top-down view of the middle of the court. A dribbler crosses half court, then dribbles back over the half-court line.',
+ items:[
+  DIRARROW,
+  O('1',[[0,250,592],[1.8,250,435],[2.4,250,435],[3.7,250,525],[4.2,250,525]]),
+  BL([[0,266,594],[1.8,266,437],[2.4,266,437],[3.7,266,527],[4.2,266,527]],{bounce:[[0,4.2]]}),
+  D('1',[[0,300,385],[1.8,262,385],[4.2,262,385]]),
+  RAW(t=>t>2.4?arrow(298,440,298,510,C.bad,true):'',{rev:true}),
+  BU(385,545,'OVER-AND-\nBACK!',{vis:[3.7,9],rev:true,z:16}),
+ ],
+ caps:[[0,'The team crosses half court.'],[1.8,'Now the ball is in the front court.'],[2.4,'The dribbler goes back over the half-court line…'],[3.7,'Over-and-back! Turnover.']]},
+};
+
+const BG_HOOP=stageBg(true);
+const BG_OPEN=stageBg(false);
+const LABEL=(list,o)=>TX(0,0,list,Object.assign({x:210,y:34,z:19},o||{}));
+const HOLD1=[32,82];
+const HOLD2=[32,82];
+
+function travelScene(legal){
+  const ST=0.42,GP=0.06,S2=0.34,TG=ST*3+GP*2;
+  const P=runPoses(0.85);
+  const b=GB(1,92,P.C1,0);
+  runSegs(b,P,5,ST,GP);
+  const t1=TG+GP+S2,t2=t1+GP+S2,t3=t2+GP+S2;
+  b.seg(GP,P.C2,2,null,'C2');
+  b.seg(S2,P.L2,2,null,'L2');
+  b.seg(GP,P.C1,1,null,'C1');
+  b.seg(S2,P.L1,1,null,'L1');
+  let tHold,tApex,dur;
+  const arm=P.L1.slice(1,5);
+  if(legal){
+    const TAKE=[4,...arm,75,0,-18,-22],APEX=[0,...arm,70,0,-10,-60],LAND=[8,...arm,20,-10,-5,-25],REST=[4,...arm,6,0,-4,0];
+    b.seg(GP,P.C2,2,null,'C2');
+    const tTake=b.t+0.28;
+    b.seg(0.28,TAKE,2,null,'TAKE');
+    tApex=tTake+0.30;
+    b.seg(0.30,APEX,0,{dx:14,l:28},'APEX');
+    b.seg(0.30,LAND,0,{dx:12,l:0},'LAND');
+    b.seg(0.50,REST,1,null,'REST');
+    b.seg(1.60,REST,1,null,'END');
+    tHold=tApex;
+    dur=b.t-1.0;
+  }else{
+    const REST=[8,...arm,14,-6,-6,-12];
+    b.seg(GP,P.C2,2,null,'C2');
+    b.seg(S2,P.L2,2,null,'L2');
+    b.seg(GP,P.C1,1,null,'C1');
+    b.seg(0.40,REST,1,null,'REST');
+    b.seg(1.60,REST,1,null,'END');
+    dur=b.t-0.9;
+  }
+  const A1=legal?
+    [[0,20,65],[TG,20,65],[TG+0.26,...HOLD1],[t2,60,110],[t2+0.34,150,170],[tApex,168,176],[tApex+0.30,60,100],[tApex+0.75,8,30],[99,8,30]]:
+    [[0,20,65],[TG,20,65],[TG+0.26,...HOLD1],[t3+0.4,...HOLD1],[99,30,80]];
+  const A2=legal?
+    [[TG,-35,30],[TG+0.26,...HOLD2],[t2,55,105],[t2+0.34,140,165],[tApex,150,170],[tApex+0.30,70,110],[tApex+0.75,-5,10],[99,-5,10]]:
+    [[TG,-35,30],[TG+0.26,...HOLD2],[t3+0.4,...HOLD2],[99,30,80]];
+  const armsA=armAdj(A1,null,[[0,TG,TG/3]]);
+  const F=FIG('o',b.keys,{adj:(t,v)=>{
+    armsA(t,v);
+    if(t>=TG){const a=at(A2,t);v[5]=a[0];v[6]=a[1];}
+    return v;
+  }});
+  const drib=dribBall(F,[0,TG,TG/3]);
+  const follow1=t=>{const h=handOf(F,t,0);return [h[0]+5,h[1]+BR+2];};
+  const held=t=>heldAt(F,t);
+  const pickup=blendBall(TG,0.26,follow1,held);
+  let ball;
+  if(legal){
+    const fy=FL-BR-1,tf=tApex+0.74,td=tf+0.5;
+    ball=seqBall([
+      [TG,drib],[TG+0.26,pickup],[tApex,held],
+      [tf,flyBall(tApex,tf,heldAt(F,tApex),RIM,44)],
+      [td,dropBall(tf,td,RIM[0],RIM[1],fy)],
+      [td+0.3,t=>{const s=(t-td)/0.3;return [RIM[0],fy-28*4*s*(1-s)];}],
+      [999,()=>[RIM[0],fy]]
+    ]);
+  }else{
+    ball=seqBall([[TG,drib],[TG+0.26,pickup],[999,held]]);
+  }
+  const mk=legal?
+    [stepMark(F,t1,1,1),stepMark(F,t2,2,2)]:
+    [stepMark(F,t1,1,1),stepMark(F,t2,2,2),stepMark(F,t3,1,3)];
+  const base=[[0,'Dribbling',C.off],[TG,'Ball picked up. Dribble is over.',C.warn],[t1,'Step 1',C.ink],[t2,'Step 2',C.ink]];
+  const label=LABEL(legal?[...base,[tApex-0.3,'Shoot!',C.ok]]:[...base,[t3,'Step 3',C.ink]]);
+  const items=[F,BALLFN(ball),...mk,label];
+  if(!legal)items.push(BU(290,120,'TRAVELING!',{vis:[t3,99],rev:true}));
+  return {
+    dur,view:[0,0,500,330],bg:BG_HOOP,
+    verdict:legal?['ok','✅ LEGAL: 2 steps, then shoot']:['bad','❌ TRAVELING: 3 steps with the ball'],
+    alt:legal?'Side view of a stick figure player. The player dribbles, picks up the ball, takes two steps, and shoots a layup.':'Side view of a stick figure player. The player dribbles, picks up the ball, then takes three steps while still holding it.',
+    items,
+    caps:legal?
+      [[0,'Dribble up the court.'],[TG,'Pick up the ball. The dribble is over.'],[t1,'Step 1…'],[t2,'Step 2…'],[tApex-0.3,'…and shoot! Two steps, then shoot. Legal!']]:
+      [[0,'Dribble up the court.'],[TG,'Pick up the ball. The dribble is over.'],[t1,'Step 1…'],[t2,'Step 2…'],[t3,'Step 3 with the ball. That\'s traveling! Turnover.']]
+  };
+}
+
+const STANCE=(a2)=>[14,20,65,...(a2||[40,90]),26,2,-8,-24];
+
+function dribbleScene(legal){
+  const TG=1.84,P=TG/4,xA=legal?150:220;
+  const bA=GB(1,xA,STANCE(),0);
+  const tHold=legal?2.9:3.0;
+  bA.seg(legal?4.8:4.6,STANCE(),1,null,'END');
+  const A1=legal?
+    [[0,20,65],[TG,20,65],[TG+0.26,...HOLD1],[tHold,...HOLD1],[tHold+0.3,86,90],[tHold+0.7,86,90],[tHold+1.1,...HOLD1],[99,...HOLD1]]:
+    [[0,20,65],[TG,20,65],[TG+0.26,...HOLD1],[tHold,...HOLD1],[tHold+0.12,20,65],[99,20,65]];
+  const A2=legal?
+    [[TG,40,90],[TG+0.26,...HOLD2],[tHold,...HOLD2],[tHold+0.3,86,90],[tHold+0.7,86,90],[tHold+1.1,...HOLD2],[99,...HOLD2]]:
+    [[TG,40,90],[TG+0.26,...HOLD2],[tHold,...HOLD2],[tHold+0.12,40,90],[99,40,90]];
+  const dr=legal?[[0,TG,P]]:[[0,TG,P],[tHold+0.12,99,0.4]];
+  const armsA=armAdj(A1,null,dr);
+  const F=FIG('o',bA.keys,{adj:(t,v)=>{
+    armsA(t,v);
+    if(t>=TG&&t<tHold+0.12){const a=at(A2,t);v[5]=a[0];v[6]=a[1];}
+    return v;
+  }});
+  const follow1=t=>{const h=handOf(F,t,0);return [h[0]+5,h[1]+BR+2];};
+  const held=t=>heldAt(F,t);
+  const pickup=blendBall(TG,0.26,follow1,held);
+  const items=[F];
+  let ball,label,caps,verdict,alt,dur;
+  if(legal){
+    const bB=GB(-1,380,STANCE([62,98]),0);
+    bB.seg(5,STANCE([62,98]),1,null,'END');
+    const tRel=tHold+0.3,tCatch=tRel+0.62;
+    const B1=[[0,62,98],[tRel,62,98],[tCatch,86,90],[tCatch+0.4,...HOLD1],[99,...HOLD1]];
+    const armsB=armAdj(B1,B1,null);
+    const B=FIG('o',bB.keys,{d:-1,adj:(t,v)=>{armsB(t,v);return v;}});
+    const toB=flyBall(tRel,tCatch,heldAt(F,tRel),heldAt(B,tCatch),8);
+    ball=seqBall([[TG,dribBall(F,[0,TG,P])],[TG+0.26,pickup],[tRel,held],[tCatch,toB],[999,t=>heldAt(B,t)]]);
+    items.unshift(B);
+    label=LABEL([[0,'Dribbling',C.off],[TG,'Holding the ball. Dribble is over.',C.warn],[tRel-0.1,'Pass!',C.ok]],{x:250});
+    caps=[[0,'The player dribbles.'],[TG,'Stop dribbling. Now you can only pass, shoot, or pivot.'],[tRel-0.1,'Pass to a teammate. Legal!']];
+    verdict=['ok','✅ LEGAL: stop dribbling, then pass'];
+    alt='Side view of two stick figure players. One dribbles in place, stops and holds the ball, then passes it to a teammate.';
+    dur=tCatch+0.9;
+  }else{
+    const t2=tHold+0.12;
+    const second=dribBall(F,[t2,99,0.4]);
+    ball=seqBall([[TG,dribBall(F,[0,TG,P])],[TG+0.26,pickup],[tHold,held],[t2,blendBall(tHold,0.12,held,follow1)],[999,second]]);
+    label=LABEL([[0,'Dribbling',C.off],[TG,'Holding the ball.',C.warn],[tHold,'Dribbling',C.off]],{x:250});
+    items.push(TX(250,60,[[tHold,'AGAIN ✗',C.bad]],{z:19,rev:true}));
+    items.push(BU(385,120,'DOUBLE\nDRIBBLE!',{vis:[tHold+0.45,99],rev:true}));
+    caps=[[0,'The player dribbles.'],[TG,'Stop dribbling. The dribble is over.'],[tHold,'Start dribbling again…'],[tHold+0.45,'Double dribble! Turnover.']];
+    verdict=['bad','❌ DOUBLE DRIBBLE: dribbled again'];
+    alt='Side view of a stick figure player. The player dribbles, stops and holds the ball, then starts dribbling again.';
+    dur=4.6;
+  }
+  items.push(BALLFN(ball),label);
+  return {dur,view:[0,0,500,330],bg:BG_OPEN,verdict,alt,items,caps};
+}
+
+function ik2(sh,T,d){
+  const r0=Math.hypot(T[0]-sh[0],T[1]-sh[1]),r=Math.min(r0,RG.ua+RG.fa-0.5);
+  const th=Math.atan2(d*(T[0]-sh[0]),T[1]-sh[1])*180/Math.PI;
+  const al=Math.acos((RG.ua*RG.ua+r*r-RG.fa*RG.fa)/(2*RG.ua*r))*180/Math.PI;
+  const ua=th+al,e=[sh[0]+d*RG.ua*sinD(ua),sh[1]+RG.ua*cosD(ua)];
+  const fa=Math.atan2(d*(T[0]-e[0]),T[1]-e[1])*180/Math.PI;
+  return [ua,fa,r0];
+}
+const shiftKeys=(keys,dx)=>keys.map(k=>[k[0],k[1]+dx,...k.slice(2)]);
+const forearmMid=(F,t)=>{const J=figNow(F,t);return [(J.e[0][0]+J.h[0][0])/2,(J.e[0][1]+J.h[0][1])/2];};
+
+function dribbleRunner(x0,n,st,gp,amp){
+  const P=runPoses(amp);
+  const b=GB(1,x0,P.C1,0);
+  runSegs(b,P,n,st,gp);
+  b.seg(0.3,b.p,1,null,'END');
+  const armsA=armAdj([[0,20,65],[999,20,65]],null,[[0,999,0.48]]);
+  const F=FIG('o',b.keys,{adj:(t,v)=>armsA(t,v)});
+  return {F,b,ball:BALLFN(dribBall(F,[0,999,0.48]))};
+}
+
+function faceOffScene(push){
+  const P=runPoses(0.75);
+  const bA=GB(1,60,P.C1,0);
+  runSegs(bA,P,5,0.42,0.06);
+  runSegs(bA,P,2,0.55,0.08);
+  const ts=bA.t,xs=bA.x;
+  const recoil=[...bA.p];recoil[0]=bA.p[0]-12;
+  if(push)bA.seg(2.0,bA.p,1,null,'END');
+  else{bA.seg(0.45,bA.p,1,null,'BUMP');bA.seg(0.4,recoil,0,{dx:-16},'BACK');bA.seg(1.0,recoil,1,null,'END');}
+  const tp=ts+0.45,dur=push?tp+1.3:ts+1.9;
+  const xB0=170,xBe=xs+(push?58:38);
+  const UP1=[150,168],UP2=[140,160];
+  const DA=[4,...UP1,...UP2,55,-15,-30,-45],DB=[4,...UP1,...UP2,40,-10,-20,-35];
+  const bB=GB(-1,xB0,DA,0);
+  const xB=t=>xB0+(xBe-xB0)*Math.min(1,t/ts);
+  let k=0,tt=0;
+  while(tt+0.24<=ts){bB.seg(0.24,k%2?DA:DB,0,{dx:xB(tt+0.24)-xB(tt)});tt+=0.24;k++;}
+  bB.seg(Math.max(0.01,ts-tt),DA,0,{dx:xBe-bB.x});
+  if(push){
+    bB.seg(0.45,DA,1);
+    bB.seg(0.30,[-14,...UP1,...UP2,25,-10,-20,-35],0,{dx:26});
+    bB.seg(1.3,[-8,...UP1,...UP2,20,-8,-14,-28],1);
+  }else bB.seg(1.5,DA,1);
+  const hold=[32,82],low=[12,25];
+  const A1=[[0,20,65],[ts,20,65],[ts+0.26,...low],[99,...low]];
+  const A2r=[[ts,45,100],[ts+0.26,...hold],[99,...hold]];
+  const armsA=armAdj(A1,null,[[0,ts,0.46]]);
+  const FA=FIG('o',bA.keys,{adj:(t,v)=>{
+    armsA(t,v);
+    if(t>=ts){const a=at(A2r,t);v[5]=a[0];v[6]=a[1];}
+    return v;
+  }});
+  let T=null;
+  if(push){
+    const FBtmp=FIG('d',bB.keys,{d:-1});
+    const jb=figNow(FBtmp,tp),sh=figNow(FA,tp).sh;
+    T=[jb.sh[0],jb.sh[1]+5];
+    const sol=ik2(sh,T,1);
+    A2r.length=0;
+    A2r.push([ts,45,100],[tp-0.2,60,95],[tp,sol[0],sol[1]],[tp+0.3,sol[0],sol[1]],[tp+0.7,40,90],[99,40,90]);
+  }
+  const R1=[[0,...UP1],[tp,...UP1],[tp+0.25,105,100],[99,105,100]],R2=[[0,...UP2],[tp,...UP2],[tp+0.25,90,85],[99,90,85]];
+  const FB=FIG('d',bB.keys,{d:-1,adj:push?(t,v)=>{
+    const a=at(R1,t),b=at(R2,t);v[3]=a[0];v[4]=a[1];v[5]=b[0];v[6]=b[1];return v;
+  }:null});
+  const follow1=t=>{const h=handOf(FA,t,0);return [h[0]+5,h[1]+BR+2];};
+  const one=t=>{const h=handOf(FA,t,0);return [h[0]+2,h[1]-5];};
+  const ball=BALLFN(seqBall([[ts,dribBall(FA,[0,ts,0.46])],[ts+0.26,blendBall(ts,0.26,follow1,one)],[999,one]]));
+  const items=[FB,FA,ball];
+  let verdict,alt,caps;
+  if(push){
+    items.push(RAW(t=>t>=tp&&t<tp+0.5?spark(f1(T[0]-4),f1(T[1]-2)):''));
+    items.push(LABEL([[0,'The dribbler drives at a defender.',C.ink],[tp-0.3,'',C.ink]],{x:230}));
+    items.push(LABEL([[tp-0.3,'The dribbler shoves with an arm…',C.ink],[tp+0.35,'Pushing off! Not OK.',C.warn]],{x:230,rev:true}));
+    items.push(BU(150,140,'OFFENSIVE\nFOUL!',{vis:[tp+0.3,99],rev:true,c:C.warn}));
+    verdict=['foul','🚫 OFFENSIVE FOUL: pushing off'];
+    alt='Side view of two stick figure players. A dribbler drives at a defender who is standing in front, then shoves the defender back with an arm.';
+    caps=[[0,'The dribbler drives at a defender who is in front.'],[tp-0.3,'The dribbler shoves the defender away with an arm…'],[tp+0.35,'Pushing off is a foul on the offense. The other team gets the ball.']];
+  }else{
+    items.push(RAW(t=>{
+      if(t<ts||t>ts+0.55)return '';
+      const a=figNow(FA,t),b=figNow(FB,t);
+      const cx=(a.hip[0]+0.65*(a.nk[0]-a.hip[0])+b.hip[0]+0.65*(b.nk[0]-b.hip[0]))/2,cy=(a.hip[1]+0.65*(a.nk[1]-a.hip[1])+b.hip[1]+0.65*(b.nk[1]-b.hip[1]))/2;
+      return `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="17" fill="none" stroke="${C.ok}" stroke-width="5"/>`;
+    }));
+    items.push(LABEL([[0,'Feet moving. Hands up.',C.ok],[ts,'Chest to chest. No pushing. That\'s OK!',C.ok]],{x:230}));
+    verdict=['ok','✅ OK CONTACT: standing your ground'];
+    alt='Side view of two stick figure players. A dribbler drives and the defender slides to stay in front with hands up. They meet chest to chest with no pushing or holding.';
+    caps=[[0,'The dribbler drives. The defender slides their feet to stay in front, hands up.'],[ts,'The defender stands their ground. Body contact like this is OK when nobody pushes, holds, or reaches in.']];
+  }
+  return {dur,view:[0,0,500,330],bg:BG_HOOP,verdict,alt,altq:push?'Side view of two stick figure players. A dribbler drives at a defender who is standing in front, and the dribbler\'s arm makes contact with the defender.':undefined,items,caps};
+}
+
+function reachFoulScene(){
+  const tc=2.3,tr=tc-0.45,dur=tc+0.55;
+  const A=dribbleRunner(140,14,0.42,0.06,0.75);
+  const Pb=runPoses(0.85,{lean:34,f1:[40,70],b1:[-30,40],f2:[45,100],b2:[-35,30]});
+  const bB=GB(1,0,Pb.C1,0);
+  runSegs(bB,Pb,17,0.40,0.06);
+  const Jb=figJ(at(bB.keys,tc),1,FL);
+  const T=forearmMid(A.F,tc);
+  const dx=T[0]-46-Jb.sh[0];
+  const keysB=shiftKeys(bB.keys,dx);
+  const shB=[Jb.sh[0]+dx,Jb.sh[1]];
+  const sol=ik2(shB,T,1);
+  const p0=at(keysB,tr);
+  const R1=[[tr,p0[3],p0[4]],[tc,sol[0],sol[1]],[999,sol[0],sol[1]]];
+  const B=FIG('d',keysB,{adj:(t,v)=>{
+    if(t>=tr){const a=at(R1,t);v[3]=a[0];v[4]=a[1];}
+    return v;
+  }});
+  const contact=RAW(t=>{
+    if(t<tc)return '';
+    const m=forearmMid(A.F,t);
+    return spark(f1(m[0]+6),f1(m[1]-2));
+  });
+  return {
+    dur,view:[0,0,500,330],bg:BG_HOOP,
+    verdict:['foul','🚫 FOUL: reaching in'],
+    alt:'Side view of two stick figure players. An offensive player dribbles toward the basket. A defender chases from behind, reaches in, and hits the dribbler\'s arm.',
+    altq:'Side view of two stick figure players. An offensive player dribbles toward the basket while a defender chases from behind and makes contact near the dribbler\'s arm.',
+    items:[B,A.F,A.ball,contact,
+      LABEL([[0,'The dribbler drives. A defender chases.',C.ink],[tr,'',C.ink]],{x:230}),
+      LABEL([[tr,'The defender reaches in…',C.ink],[tc,'Contact on the arm, not the ball!',C.warn]],{x:230,rev:true}),
+      BU(190,140,'FOUL!\nReaching',{vis:[tc,99],rev:true,c:C.warn})],
+    caps:[[0,'The dribbler goes up the court. A defender chases from behind.'],[tr,'The defender reaches in…'],[tc,'…and hits the dribbler\'s arm instead of the ball. Reaching foul! Play the ball, not the body.']]
+  };
+}
+
+
+function shootFoulScene(){
+  const tc=1.15,dur=3.0;
+  const arm=[32,82];
+  const S=[14,...arm,...arm,10,0,-4,-8],CR=[14,...arm,...arm,45,-20,30,-35],UP=[4,...arm,...arm,4,-8,-4,-14],UP2=[0,...arm,...arm,2,-6,-2,-12],LD=[6,...arm,...arm,20,-10,-5,-25],RS=[6,...arm,...arm,6,0,-4,0];
+  const bA=GB(1,250,S,0);
+  bA.seg(0.55,S,1,null,'hold');
+  bA.seg(0.30,CR,1,null,'crouch');
+  bA.seg(0.30,UP,0,{dx:2,l:32},'up');
+  bA.seg(0.12,UP2,0,{dx:2,l:34},'apex');
+  bA.seg(0.45,LD,0,{dx:2,l:0},'land');
+  bA.seg(1.0,RS,1,null,'rest');
+  const A1=[[0,...arm],[0.55,...arm],[0.85,80,125],[1.15,150,168],[1.27,168,176],[1.7,60,100],[2.5,8,30],[99,8,30]];
+  const A2=[[0,...arm],[0.55,...arm],[0.85,90,105],[1.15,115,110],[1.27,125,110],[1.7,60,100],[2.5,-5,10],[99,-5,10]];
+  const A=FIG('o',bA.keys,{adj:(t,v)=>{
+    const a=at(A1,t),b=at(A2,t);
+    v[3]=a[0];v[4]=a[1];v[5]=b[0];v[6]=b[1];
+    return v;
+  }});
+  const T=forearmMid(A,tc);
+  const Pb=runPoses(0.85,{lean:8,f1:[40,70],b1:[-30,40],f2:[45,100],b2:[-35,30]});
+  const bB=GB(-1,0,Pb.C1,0);
+  runSegs(bB,Pb,3,0.30,0.05);
+  bB.seg(0.05,Pb.C1,1,null,'C1');
+  const armB=Pb.L1.slice(1,5);
+  bB.seg(0.15,[8,...armB,60,0,-14,-20],1,null,'take');
+  bB.seg(0.30,[0,...armB,40,0,-6,-50],0,{dx:-14,l:38},'apex');
+  bB.seg(0.30,[6,...armB,20,-10,-5,-25],0,{dx:8,l:0},'land');
+  bB.seg(1.2,[6,...armB,8,0,-4,0],1,null,'rest');
+  const Jb=figJ(at(bB.keys,tc),-1,FL);
+  const dx=T[0]+30-Jb.sh[0];
+  const keysB=shiftKeys(bB.keys,dx);
+  const shB=[Jb.sh[0]+dx,Jb.sh[1]];
+  const sol=ik2(shB,T,-1);
+  const p0=at(keysB,0.6);
+  const R1=[[0.6,p0[3],p0[4]],[0.85,150,165],[tc,sol[0],sol[1]],[1.45,sol[0],sol[1]],[1.9,10,20],[99,10,20]];
+  const R2=[[0.6,p0[5],p0[6]],[0.85,150,165],[1.15,165,170],[1.5,165,170],[1.9,-5,10],[99,-5,10]];
+  const B=FIG('d',keysB,{d:-1,adj:(t,v)=>{
+    if(t>=0.6){const a=at(R1,t),b=at(R2,t);v[3]=a[0];v[4]=a[1];v[5]=b[0];v[6]=b[1];}
+    return v;
+  }});
+  const p1=heldAt(A,tc),fy=FL-BR-1,tf=tc+0.7;
+  const ball=seqBall([
+    [tc,t=>heldAt(A,t)],
+    [tf,flyBall(tc,tf,p1,[p1[0]+150,fy],46)],
+    [tf+0.3,t=>{const s=(t-tf)/0.3;return [p1[0]+150+30*s,fy-22*4*s*(1-s)];}],
+    [999,()=>[p1[0]+180,fy]]
+  ]);
+  const contact=RAW(t=>t>=tc&&t<tc+0.6?spark(f1(T[0]-6),f1(T[1]-4)):'');
+  return {
+    dur,view:[0,0,500,330],bg:BG_HOOP,
+    verdict:['foul','🚫 SHOOTING FOUL: free throws!'],
+    alt:'Side view of two stick figure players. A player jumps to shoot. A defender jumps in and hits the shooter\'s arm during the shot.',
+    altq:'Side view of two stick figure players. A player jumps to shoot. A defender jumps in and makes contact with the shooter during the shot.',
+    items:[B,A,BALLFN(ball),contact,
+      LABEL([[0,'A player goes up to shoot.',C.ink],[tc,'',C.ink]],{x:200}),
+      LABEL([[tc,'The defender hits the shooter\'s arm.',C.warn]],{x:200,rev:true}),
+      BU(120,130,'SHOOTING\nFOUL!',{vis:[tc,99],rev:true,c:C.warn})],
+    caps:[[0,'A player goes up for a shot.'],[tc,'A defender hits the shooter\'s arm.'],[tc+0.8,'Contact on a shooter = shooting foul. The shooter gets free throws!']]
+  };
+}
+
+const STICK={
+  TR1:travelScene(true),
+  TR2:travelScene(false),
+  DD1:dribbleScene(true),
+  DD2:dribbleScene(false),
+  FR1:faceOffScene(false),
+  FO:faceOffScene(true),
+  FR2:reachFoulScene(),
+  FS:shootFoulScene(),
+};
+Object.keys(STICK).forEach(k=>{STICK[k].rate=1.3;});
+Object.assign(SCENES,STICK);
+
+function initPressCheck(root){
+  const btns=[...root.querySelectorAll('[data-time]')],slider=root.querySelector('input'),lead=root.querySelector('.lead'),res=root.querySelector('.result');
+  let late=false;
+  function update(){
+    const v=+slider.value;
+    lead.textContent=v===0?'The game is tied':v>0?`We are ahead by ${v}`:`We are behind by ${-v}`;
+    slider.setAttribute('aria-valuetext',lead.textContent);
+    let cls,msg;
+    if(!late){cls='bad';msg='❌ No press. There is more than 4 minutes left, so play half-court defense.';}
+    else if(v>=10){cls='bad';msg=`❌ No press. We are ahead by ${v}. When you lead by 10 or more, you can't press, even in the last 4 minutes.`;}
+    else if(v>0){cls='ok';msg=`✅ You may press! It's the last 4 minutes and we lead by only ${v} (less than 10).`;}
+    else if(v===0){cls='ok';msg='✅ You may press! It\'s the last 4 minutes and the game is tied.';}
+    else{cls='ok';msg=`✅ You may press! It's the last 4 minutes and we are behind by ${-v}.`;}
+    res.className='result '+cls;res.textContent=msg;
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{late=b.dataset.time==='late';btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();}));
+  slider.addEventListener('input',update);
+  update();
+}
+
+function initArcTry(root){
+  const OFF=[{n:'1',x:250,y:312},{n:'2',x:95,y:215},{n:'3',x:405,y:215},{n:'4',x:30,y:40},{n:'5',x:250,y:112}];
+  const START=[{n:1,x:250,y:272},{n:2,x:145,y:180},{n:3,x:372,y:256},{n:4,x:85,y:65},{n:5,x:250,y:152}];
+  let defs=START.map(d=>({...d})),air=false,started=new Set();
+  root.innerHTML=`<svg class="arc-svg" viewBox="0 0 500 350" role="group" aria-label="Half court with five defenders you can move"><g class="bg">${COURT}</g><g class="offs"></g><g class="ballg"></g><g class="defs"></g></svg>`+
+    `<div class="result info" aria-live="polite"></div>`+
+    `<div class="arc-btns"><button type="button" class="btn dark small" data-act="pass">🏀 Throw a pass</button><button type="button" class="btn dark small" data-act="reset">↺ Reset</button></div>`;
+  const svg=root.querySelector('svg'),offs=root.querySelector('.offs'),ballg=root.querySelector('.ballg'),dg=root.querySelector('.defs'),res=root.querySelector('.result'),passBtn=root.querySelector('[data-act=pass]');
+  offs.innerHTML=OFF.map(o=>`<g transform="translate(${o.x} ${o.y})"><circle r="16" fill="${C.off}" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${o.n}</text></g>`).join('');
+  const els=defs.map(d=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','drag');g.setAttribute('tabindex','0');g.setAttribute('role','button');
+    g.innerHTML=`<circle class="ring" r="25" fill="none" stroke-width="4.5" opacity="0"/><circle class="body" r="16" fill="${C.def}" stroke="#C4CED4" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" pointer-events="none">${d.n}</text>`;
+    dg.appendChild(g);
+    return g;
+  });
+  const inside=d=>insideArc(d.x,d.y,12);
+  function update(){
+    const outs=defs.filter(d=>!inside(d));
+    const counted=air?outs.filter(d=>!started.has(d.n)):outs;
+    defs.forEach((d,i)=>{
+      const g=els[i],ring=g.querySelector('.ring'),isOut=!inside(d);
+      g.setAttribute('transform',`translate(${f1(d.x)} ${f1(d.y)})`);
+      let col='none';
+      if(isOut){col=air&&started.has(d.n)?C.ok:counted.length>2?C.bad:'#E07B00';}
+      ring.setAttribute('stroke',col);ring.setAttribute('opacity',isOut?'1':'0');
+      g.setAttribute('aria-label',`Defender ${d.n}, ${isOut?'outside':'inside'} the 3-point line. Drag or use arrow keys to move.`);
+    });
+    ballg.innerHTML=air?`<path d="M250 312L95 215" stroke="${C.ink}" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/><g transform="translate(172 263)"><circle r="9" fill="#F28C28" stroke="#7a3e00" stroke-width="1.8"/><path d="M-9 0H9M0-9V9" stroke="#7a3e00" stroke-width="1.2"/></g><text x="250" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="${C.ink}" stroke="#fff" stroke-width="5" paint-order="stroke">🏀 Ball in the air!</text>`:`<g transform="translate(266 308)"><circle r="8" fill="#F28C28" stroke="#7a3e00" stroke-width="1.8"/><path d="M-8 0H8M0-8V8" stroke="#7a3e00" stroke-width="1.2"/></g>`;
+    let cls,msg;
+    if(air){
+      if(counted.length>2){cls='bad';msg=`❌ ${counted.length} defenders are outside who did NOT start inside. Only 2 are allowed.`;}
+      else{cls='ok';msg='🏀 Ball in the air! Defenders who started with both feet inside (green ring) may step out to steal the pass. Try it!';}
+    }else{
+      if(outs.length>2){cls='bad';msg=`❌ Too many! ${outs.length} defenders are outside the line. Only 2 are allowed. Drag one back inside.`;}
+      else{cls='ok';msg=`✅ Legal! ${outs.length} defender${outs.length===1?' is':'s are'} outside the line (2 allowed). Drag a defender to test the rule.`;}
+    }
+    res.className='result '+cls;res.textContent=msg;
+    passBtn.textContent=air?'🙌 Catch the pass':'🏀 Throw a pass';
+  }
+  function toSvg(e){
+    const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+    const m=pt.matrixTransform(svg.getScreenCTM().inverse());
+    return {x:Math.max(18,Math.min(482,m.x)),y:Math.max(18,Math.min(332,m.y))};
+  }
+  els.forEach((g,i)=>{
+    let drag=false;
+    g.addEventListener('pointerdown',e=>{drag=true;g.setPointerCapture(e.pointerId);e.preventDefault();});
+    g.addEventListener('pointermove',e=>{if(!drag)return;const p=toSvg(e);defs[i].x=p.x;defs[i].y=p.y;update();});
+    const end=()=>{drag=false;};
+    g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+    g.addEventListener('keydown',e=>{
+      const s={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+      if(!s)return;e.preventDefault();
+      defs[i].x=Math.max(18,Math.min(482,defs[i].x+s[0]));defs[i].y=Math.max(18,Math.min(332,defs[i].y+s[1]));update();
+    });
+  });
+  root.querySelector('[data-act=reset]').addEventListener('click',()=>{defs=START.map(d=>({...d}));air=false;started=new Set();update();});
+  passBtn.addEventListener('click',()=>{
+    air=!air;
+    started=air?new Set(defs.filter(inside).map(d=>d.n)):new Set();
+    update();
+  });
+  update();
+}
+
+const TF=['True','False'];
+const CALL=['Legal play','Traveling','Double dribble'];
+const LESSON={travel:'Traveling',double:'Double dribble',three:'3 seconds',fouls:'Fouls',freethrows:'Free throws',half:'Half-court defense',press:'The press rule',outside:'2 outside the arc',scoring:'Scoring',oob:'Out of bounds',overback:'Over-and-back',poss:'Possession'};
+
+const QUESTIONS=[
+ {id:'T1',tag:'travel',lesson:'travel',q:'True or false: You are holding the ball. You can walk or run with it as long as you don\'t dribble.',o:TF,a:1,why:'Once you stop dribbling, you can\'t walk or run with the ball. Pivot, pass, or shoot!'},
+ {id:'T2',tag:'travel',lesson:'travel',scene:'TR2',q:'Watch the play. What\'s the call?',o:CALL,a:1,why:'The player took 3 steps with the ball. Two steps are OK when you pick up the ball, but a third step is traveling.'},
+ {id:'T3',tag:'travel',lesson:'travel',q:'You stopped dribbling and your left foot is your pivot foot. What can you do?',o:['Spin on your left foot, then pass or shoot','Slide your left foot closer to the basket','Run 3 steps toward the basket','Hop on your left foot to get past the defender'],a:0,why:'Your pivot foot stays planted. You can spin on it, then pass or shoot. You can\'t slide it, hop, or run.'},
+ {id:'T4',tag:'travel',lesson:'travel',q:'True or false: You catch a pass while running and take two steps to shoot a layup. That\'s traveling.',o:TF,a:1,why:'Up to two steps while you pick up the ball and shoot or pass is legal. Layups are safe!'},
+ {id:'T5',tag:'travel',lesson:'travel',scene:'TR4',q:'Watch the player\'s feet. What\'s the call?',o:CALL,a:1,why:'The pivot foot slid across the floor. A pivot foot has to stay planted.'},
+
+ {id:'D1',tag:'double',lesson:'double',q:'True or false: You dribble, catch the ball with both hands, then start dribbling again. That\'s a double dribble.',o:TF,a:0,why:'Once you stop dribbling, you can\'t start again. Pass or shoot instead!'},
+ {id:'D2',tag:'double',lesson:'double',scene:'DD2',q:'Watch the play. What\'s the call?',o:CALL,a:2,why:'The player stopped dribbling and held the ball, then dribbled again. That\'s a double dribble.'},
+ {id:'D4',tag:'double',lesson:'double',q:'You just stopped your dribble. What is OK to do next?',o:['Pass or shoot','Start dribbling again','Run with the ball'],a:0,why:'After you stop dribbling you can pivot, pass, or shoot. You can\'t dribble again.'},
+
+ {id:'S1',tag:'three',lesson:'three',q:'True or false: The 3-seconds-in-the-lane rule is for players on the team that has the ball (the offense).',o:TF,a:0,why:'Right! If your team has the ball, don\'t stay in the lane for 3 seconds in a row.'},
+ {id:'S2',tag:'three',lesson:'three',scene:'S3B',q:'Watch the timer. What\'s the call?',o:['Legal play','3 seconds in the lane','Traveling'],a:1,why:'The player stayed in the lane for 3 seconds in a row while the team had the ball.'},
+ {id:'S3',tag:'three',lesson:'three',q:'You\'ve been in the lane for 2 seconds while your team has the ball. What should you do?',o:['Step out of the lane with both feet','Stay put and hope nobody counts','Keep one foot in the lane and one foot out','Jump up and down in the lane'],a:0,why:'Step out with both feet, and the count starts over. One foot in the lane still counts as in the lane.'},
+
+ {id:'F1',tag:'fouls',lesson:'fouls',scene:'FR2',q:'Watch the play. What\'s the call?',o:['No foul','Reaching foul','Traveling'],a:1,why:'The defender reached in and hit the dribbler\'s arm instead of the ball.'},
+ {id:'F2',tag:'fouls',lesson:'fouls',q:'True or false: When you guard a player who has the ball, good defense means moving your feet, not reaching in.',o:TF,a:0,why:'Slide your feet to stay in front of the player and keep your hands up.'},
+ {id:'F3',tag:'fouls',lesson:'fouls',q:'A defender hits your arm while you are shooting. What kind of foul is it?',o:['Shooting foul, so you get free throws','Reaching violation, with no free throws','No foul. That\'s part of the game','Traveling'],a:0,why:'Contact on a shooter is a shooting foul. The shooter gets free throws.'},
+ {id:'F4',tag:'fouls',lesson:'fouls',q:'Which one of these is a foul?',o:['Shoving a player from behind','Standing in front of a dribbler with your hands up','Stealing a pass without touching anyone'],a:0,why:'Pushing is a foul. The other two are great defense!'},
+ {id:'F5',tag:'fouls',lesson:'fouls',q:'A player is fouled while NOT shooting, early in the game. What usually happens?',o:['The fouled player\'s team throws the ball in from out of bounds','The fouled player takes 2 free throws','There is a jump ball','The fouled player\'s team gets a free basket'],a:0,why:'After most fouls, the team that was fouled gets the ball out of bounds. Free throws happen when a shooter is fouled.'},
+ {id:'F6',tag:'fouls',lesson:'fouls',q:'True or false: A defender has to get out of the way when a dribbler drives at them.',o:TF,a:1,why:'No. A defender can stand their ground and slide their feet to stay in front. What matters is HOW you make contact: no pushing, holding, or reaching in.'},
+ {id:'F7',tag:'fouls',lesson:'fouls',scene:'FO',q:'Watch the play. What\'s the call?',o:['No foul. Contact is part of the game','Offensive foul: pushing off','Reaching foul'],a:1,why:'The dribbler shoved the defender away with an arm. Pushing off is a foul on the offense.'},
+ {id:'F8',tag:'fouls',lesson:'fouls',q:'Which one of these is OK on defense?',o:['Standing your ground in front of the dribbler with your hands up','Reaching in and slapping the dribbler\'s arm','Holding the dribbler\'s jersey','Pushing the dribbler out of the way'],a:0,why:'Standing your ground is great defense. The other three are fouls.'},
+ {id:'F9',tag:'fouls',lesson:'fouls',q:'Which one of these is OK on offense?',o:['Protecting the ball with your body while you drive','Shoving the defender to get open','Running over a defender who is standing still','Swinging your elbows to make room'],a:0,why:'Protecting the ball and driving hard is fine. Pushing off, running over a set defender, and swinging elbows are fouls.'},
+ {id:'F10',tag:'fouls',lesson:'fouls',scene:'FS',q:'Watch the play. What\'s the call?',o:['Shooting foul, so the shooter gets free throws','No foul','Traveling'],a:0,why:'The defender hit the shooter\'s arm during the shot. That\'s a shooting foul, and the shooter goes to the free-throw line.'},
+ {id:'F11',tag:'fouls',lesson:'fouls',last:true,q:'It\'s a tough, competitive game. You get fouled while shooting, but the ref misses it. What do you do?',o:['Yell at the ref','Yell at the other player','Stomp around a bit','Refs are going to miss things. It\'s going to happen. It\'s frustrating, but talk to your coaches and let them handle it with the refs.'],a:3,why:'Every ref misses a call sometimes. Keep your cool, keep playing hard, and talk to your coaches. They\'ll handle it with the refs.'},
+
+ {id:'FT1',tag:'ft',lesson:'freethrows',q:'True or false: A free throw is worth 1 point.',o:TF,a:0,why:'Free throws are worth 1 point each.'},
+ {id:'FT2',tag:'ft',lesson:'freethrows',q:'A player is fouled while shooting a 3-pointer and misses. How many free throws do they get?',o:['1 free throw','2 free throws','3 free throws'],a:2,why:'Fouled on a missed 3-point shot = 3 free throws. Fouled on a missed 2-point shot = 2 free throws.'},
+ {id:'FT3',tag:'ft',lesson:'freethrows',q:'You make your shot AND get fouled while shooting. What happens?',o:['The basket counts and you get 1 free throw','The basket does not count and you get 2 free throws','The basket counts and the other team gets the ball','Nothing. Play on'],a:0,why:'Your basket counts, plus you get 1 extra free throw. People call this an "and-one."'},
+ {id:'FT4',tag:'ft',lesson:'freethrows',q:'True or false: On a free throw, the shooter can step over the free-throw line before the ball hits the rim.',o:TF,a:1,why:'On a free throw, the shooter stays behind the line until the ball touches the rim.'},
+
+ {id:'FB1',tag:'ftblock',lesson:'freethrows',q:'True or false: On a free throw in our league, players lined up on the block can leave it as soon as the shooter lets go of the ball.',o:TF,a:1,why:'Wait until the ball touches the rim. Rim first, then go!'},
+ {id:'FB2',tag:'ftblock',lesson:'freethrows',q:'During a free throw, when can players lined up along the lane move in for the rebound?',o:['When the ball touches the rim','When the shooter picks up the ball','As soon as the free throw leaves the shooter\'s hand','When the ball reaches the top of its arc'],a:0,why:'On a free throw in our league, players stay on the block until the ball touches the rim. The rest of the time, players can be in the lane. Offensive players just can\'t stay there 3 seconds in a row.'},
+ {id:'FB3',tag:'ftblock',lesson:'freethrows',scene:'FT2',q:'On this free throw, a teammate steps in while the ball is still in the air. What\'s the call?',o:['Violation: stay on the block until the ball touches the rim','Legal play. Players can move any time','Reaching foul','Traveling'],a:0,why:'The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the play starts over.'},
+
+ {id:'H1',tag:'half',lesson:'half',q:'True or false: Most of the game, defenders can start guarding the ball handler before the ball crosses half court.',o:TF,a:1,why:'Most of the game we play half-court defense. Wait for the ball to cross half court.'},
+ {id:'H2',tag:'half',lesson:'half',scene:'HC2',q:'It\'s the middle of the game. What\'s wrong with this play?',o:['The defender went to guard before the ball crossed half court','The dribbler is traveling','The defender fouled','Nothing. It\'s legal'],a:0,why:'Defenders wait in their half until the ball crosses half court.'},
+ {id:'H3',tag:'half',lesson:'half',q:'Most of the game, where should defenders wait for the offense?',o:['In their own half, until the ball crosses half court','Anywhere on the court','Near the other team\'s basket'],a:0,why:'Half-court defense: wait for the ball at half court, then guard it.'},
+
+ {id:'P1',tag:'press',lesson:'press',q:'When is a team allowed to press (guard the other team before the ball crosses half court)?',o:['Only in the last 4 minutes, if tied, behind, or ahead by less than 10','Any time the coach says so','Only in the first 4 minutes','Only when ahead by 10 or more'],a:0,why:'A press is only allowed in the last 4 minutes, and not when you\'re winning by 10 or more.'},
+ {id:'P2',tag:'press',lesson:'press',q:'5 minutes are left and your team is down by 6. Can you press?',o:['No. There is more than 4 minutes left','Yes. You are losing','Yes. It\'s a close game'],a:0,why:'You can only press in the last 4 minutes, no matter the score.'},
+ {id:'P3',tag:'press',lesson:'press',q:'3 minutes are left and your team is ahead by 12. Can you press?',o:['No. You are ahead by 10 or more','Yes. It\'s the last 4 minutes','Yes. You want to score more'],a:0,why:'When you lead by 10 or more, you can\'t press, even in the last 4 minutes.'},
+ {id:'P4',tag:'press',lesson:'press',q:'2 minutes are left and your team is down by 15. Can you press?',o:['Yes. You are losing and it\'s the last 4 minutes','No. You are losing by too much','No. Pressing is never allowed'],a:0,why:'If you\'re losing by any amount in the last 4 minutes, you may press.'},
+ {id:'P5',tag:'press',lesson:'press',q:'3 minutes are left and your team is ahead by 6. Can you press?',o:['Yes. It\'s the last 4 minutes and you lead by less than 10','No. You are winning','No. Only losing teams can press'],a:0,why:'In the last 4 minutes you may press if you lead by less than 10.'},
+
+ {id:'O1',tag:'outside',lesson:'outside',q:'True or false: When we count defenders outside the 3-point line, a defender with one foot on the line counts as outside.',o:TF,a:0,why:'A foot on the line counts as outside. Both feet must be inside to be "inside."'},
+ {id:'O2',tag:'outside',lesson:'outside',scene:'OS2',q:'Count the defenders outside the 3-point line. What\'s going on?',o:['3 defenders are outside the line. That\'s too many','The offense has too many players','Nothing. It\'s legal','A defender is in the lane too long'],a:0,why:'Only 2 defenders can be outside the 3-point line at one time.'},
+ {id:'O3',tag:'outside',lesson:'outside',q:'You are playing half-court defense and 2 defenders are already outside the 3-point line. The offense throws a pass. A defender who started with both feet inside the 3-point line steps out past the line to steal the pass while the ball is in the air. Is that OK?',o:['Yes. A defender who started inside the 3-point line can step out to intercept','No. Only 2 defenders may ever be outside the 3-point line','Only if the ref says so'],a:0,why:'That\'s the exception! Started inside + ball in the air or loose = you can step out.'},
+ {id:'O4',tag:'outside',lesson:'outside',q:'True or false: A pass is in the air. A defender who has one foot inside and one foot outside the 3-point line counts as "inside" and can step out to steal it.',o:TF,a:1,why:'Both feet have to be inside the 3-point line when the ball is in the air.'},
+ {id:'O5',tag:'outside',lesson:'outside',q:'During half-court defense, a 3rd defender wanders outside the 3-point line while the offense holds the ball. What happens the first time?',o:['The ref gives a warning','The offense gets 2 free throws','The defender is out of the game','The offense gets a point'],a:0,why:'The first time is a warning. If it keeps happening, the ref blows the whistle and the play starts over.'},
+
+ {id:'B1',tag:'basics',lesson:'scoring',q:'A player makes a shot with both feet behind the 3-point line. How many points is it worth?',o:['1','2','3'],a:2,why:'Behind the line = 3 points. Inside the line = 2. Free throw = 1.'},
+ {id:'B2',tag:'basics',lesson:'oob',q:'The ball goes out of bounds and you touched it last. Who gets the ball?',o:['The other team','Your team again','Jump ball'],a:0,why:'The team that did NOT touch the ball last gets it.'},
+ {id:'B3',tag:'basics',lesson:'overback',scene:'OB2',q:'Watch the play. What\'s the call?',o:['Legal play','Over-and-back','Double dribble'],a:1,why:'Once your team has the ball past half court, it can\'t go back over the half-court line.'},
+ {id:'B4',tag:'basics',lesson:'overback',q:'True or false: Your team has the ball and has crossed half court. You can dribble back across the half-court line if you want.',o:TF,a:1,why:'That\'s an over-and-back. Once you\'re across, stay across.'},
+ {id:'B5',tag:'basics',lesson:'poss',q:'True or false: When two players both grab the ball (a tie-up), the possession arrow decides who gets it.',o:TF,a:0,why:'The teams take turns getting the ball. The arrow shows whose turn it is.'},
+];
+
+const QUIZ_LEN=15;
+const RANKS=[[14,'🏆','Hall of Famer','Amazing! You know the rules like a pro.'],[12,'⭐','All-Star','Great job! Just a couple to review.'],[9,'🏀','Starter','Solid! Review the rules you missed and try again.'],[0,'🌱','Rookie','Everyone starts here! Read the lessons you missed, then try again.']];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function pickQuestions(all,n){
+  const closers=all.filter(q=>q.last),bank=all.filter(q=>!q.last);
+  n-=closers.length;
+  const byTag={};
+  bank.forEach(q=>(byTag[q.tag]=byTag[q.tag]||[]).push(q));
+  const picked=[];
+  Object.values(byTag).forEach(list=>picked.push(shuffle(list)[0]));
+  const rest=shuffle(bank.filter(q=>!picked.includes(q)));
+  const counts={};
+  picked.forEach(q=>counts[q.tag]=(counts[q.tag]||0)+1);
+  while(picked.length<n&&rest.length){
+    rest.sort((a,b)=>(counts[a.tag]||0)-(counts[b.tag]||0));
+    const lowest=counts[rest[0].tag]||0;
+    const pool=rest.filter(q=>(counts[q.tag]||0)===lowest);
+    const q=pool[Math.floor(Math.random()*pool.length)];
+    picked.push(q);counts[q.tag]=(counts[q.tag]||0)+1;
+    rest.splice(rest.indexOf(q),1);
+  }
+  return shuffle(picked).slice(0,n).concat(closers);
+}
+
+function initQuiz(root){
+  let list=[],i=0,score=0,missed=[],scene=null,mode='new';
+  function start(qs,label){
+    list=qs;i=0;score=0;missed=[];mode=label;
+    show();
+  }
+  function newQuiz(){start(pickQuestions(QUESTIONS,QUIZ_LEN),'new');}
+  function intro(){
+    root.innerHTML=`<div class="quiz-intro"><p>Ready to test yourself? You get ${QUIZ_LEN} questions. Some have a short play to watch. There's no timer, and nothing is saved or sent to anyone. You can take it as many times as you like. Each time the questions change.</p><button type="button" class="btn dark" data-act="go">🏀 Start the quiz</button></div>`;
+    root.querySelector('[data-act=go]').addEventListener('click',newQuiz);
+  }
+  function show(){
+    if(i>=list.length){finish();return;}
+    const q=list[i],order=shuffle(q.o.map((t,idx)=>idx)),isTF=q.o===TF,opts=isTF?q.o.map((t,idx)=>idx):order;
+    root.innerHTML=`<div class="qmeta"><span>${mode==='retry'?'Retry: ':''}Question ${i+1} of ${list.length}</span><span>Score: ${score}</span></div><div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${i}" aria-label="Quiz progress"><i style="width:${i/list.length*100}%"></i></div>`+
+      `<h3 class="qtext" tabindex="-1" data-id="${q.id}">${esc(q.q)}</h3>`+
+      (q.scene?`<div class="qscene"></div>`:'')+
+      `<div class="choices" role="group" aria-label="Answer choices">${opts.map(idx=>`<button type="button" class="choice" data-i="${idx}">${esc(q.o[idx])}</button>`).join('')}</div>`+
+      `<div class="fb" aria-live="polite"></div>`;
+    scene=null;
+    if(q.scene){scene=new Scene(SCENES[q.scene],root.querySelector('.qscene'),{quiz:true});}
+    root.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i)));
+    root.querySelector('.qtext').focus({preventScroll:true});
+  }
+  function answer(idx){
+    const q=list[i],ok=idx===q.a;
+    if(ok)score++;else missed.push(q);
+    root.querySelectorAll('.choice').forEach(b=>{
+      const n=+b.dataset.i;b.disabled=true;
+      if(n===q.a)b.classList.add('correct');
+      else if(n===idx)b.classList.add('wrong');
+      else b.classList.add('dim');
+      if(n===q.a)b.insertAdjacentText('afterbegin','✅ ');
+      else if(n===idx)b.insertAdjacentText('afterbegin','❌ ');
+    });
+    if(scene)scene.reveal();
+    const last=i===list.length-1;
+    root.querySelector('.fb').innerHTML=`<div class="feedback ${ok?'ok':'bad'}"><h4>${ok?'✅ Nice! That\'s right.':'❌ Not quite.'}</h4><p>${esc(q.why)}</p><p><a href="#${q.lesson==='scoring'||q.lesson==='oob'||q.lesson==='overback'||q.lesson==='poss'?'basics-'+q.lesson:q.lesson}">📖 Review: ${LESSON[q.lesson]}</a></p></div><div class="qbtns"><button type="button" class="btn dark" data-act="next">${last?'See my score':'Next question →'}</button></div>`;
+    const nb=root.querySelector('[data-act=next]');
+    nb.addEventListener('click',()=>{i++;show();root.scrollIntoView({block:'start',behavior:'smooth'});});
+    nb.focus({preventScroll:true});
+    root.querySelector('.fb').scrollIntoView({block:'nearest',behavior:'smooth'});
+    root.querySelector('.qbar i').style.width=((i+1)/list.length*100)+'%';
+    root.querySelector('.qmeta').lastElementChild.textContent='Score: '+score;
+  }
+  function finish(){
+    const n=list.length;
+    let html;
+    if(mode==='retry'){
+      html=`<div class="rank"><div class="emoji">💪</div><div class="score">${score} / ${n}</div><div class="title">${score===n?'You fixed them all!':'Getting better!'}</div><p>${score===n?'Now you know those rules.':'Read the lessons for the ones you still missed.'}</p></div>`;
+    }else{
+      const r=RANKS.find(x=>score>=x[0]);
+      html=`<div class="rank"><div class="emoji">${r[1]}</div><div class="score">${score} / ${n}</div><div class="title">${r[2]}</div><p>${r[3]}</p></div>`;
+    }
+    if(missed.length){
+      const seen={};
+      missed.forEach(q=>seen[q.lesson]=1);
+      html+=`<div class="missed"><strong>Rules to review:</strong><ul>${Object.keys(seen).map(k=>`<li><a href="#${['scoring','oob','overback','poss'].includes(k)?'basics-'+k:k}">${LESSON[k]}</a></li>`).join('')}</ul></div>`;
+    }
+    html+=`<div class="qbtns">${missed.length?'<button type="button" class="btn dark" data-act="retry">💪 Retry my misses</button>':''}<button type="button" class="btn dark" data-act="again">🔄 New quiz</button></div>`;
+    root.innerHTML=html;
+    const r=root.querySelector('[data-act=retry]');
+    if(r)r.addEventListener('click',()=>start(shuffle(missed),'retry'));
+    root.querySelector('[data-act=again]').addEventListener('click',newQuiz);
+  }
+  intro();
+}
+
+(function(){
+  const scenes=[];
+  document.querySelectorAll('[data-scene]').forEach(el=>{
+    const d=SCENES[el.dataset.scene];
+    if(d)scenes.push(new Scene(d,el));
+  });
+  const pc=document.getElementById('presscheck');
+  if(pc)initPressCheck(pc);
+  const at=document.getElementById('arctry');
+  if(at)initArcTry(at);
+  const q=document.getElementById('quiz');
+  if(q)initQuiz(q);
+
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(e.isIntersecting){
+          const s=scenes.find(x=>x.host===e.target);
+          if(s&&s.dur&&!s.started){s.started=true;s.restart();}
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.7});
+    scenes.forEach(s=>{if(s.dur)io.observe(s.host);});
+  }
+
+
+  const pages={};
+  document.querySelectorAll('.page').forEach(el=>{pages[el.dataset.page]=el;});
+  const navLinks=[...document.querySelectorAll('.topnav a[data-nav]')];
+  const pageTops={top:'home','part-moving':'moving','part-fouls':'fouls','part-ft':'ft',league:'league',basics:'basics','quiz-top':'quiz'};
+  let current=null;
+  function showPage(name){
+    if(current===name)return false;
+    for(const k in pages)pages[k].hidden=k!==name;
+    navLinks.forEach(a=>{
+      if(a.dataset.nav===name){
+        a.setAttribute('aria-current','page');
+        const w=a.parentElement;
+        w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;
+      }else a.removeAttribute('aria-current');
+    });
+    current=name;
+    return true;
+  }
+  function go(id,push){
+    if(!id)id='top';
+    let name=pageTops[id],target=null;
+    if(!name){
+      target=document.getElementById(id);
+      const pg=target&&target.closest('.page');
+      if(!pg)return;
+      name=pg.dataset.page;
+    }
+    const changed=showPage(name);
+    if(push&&('#'+id)!==location.hash)history.pushState(null,'','#'+id);
+    if(target){
+      target.scrollIntoView({block:'start',behavior:changed?'instant':'smooth'});
+    }else{
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    if(changed){
+      const h=pages[name].querySelector('h1,h2');
+      if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+    }
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    const id=a.getAttribute('href').slice(1);
+    e.preventDefault();
+    go(id,true);
+  });
+  window.addEventListener('popstate',()=>go(location.hash.slice(1),false));
+  document.querySelectorAll('.js-up').forEach(el=>el.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})));
+  go(location.hash.slice(1),false);
+
+  document.querySelectorAll('.js-print').forEach(el=>el.addEventListener('click',()=>window.print()));
+})();
+
+</script>
+</body>
+</html>
