@@ -9,7 +9,6 @@ const st=(x,y)=>[[0,x,y]];
 const ringAt=(x,y,col)=>RAW(`<circle cx="${x}" cy="${y}" r="25" fill="none" stroke="${col}" stroke-width="4.5"/>`,{rev:true});
 const ringFollow=(keys,col,from)=>RAW(t=>{if(t<from)return '';const p=at(keys,t);return `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="25" fill="none" stroke="${col}" stroke-width="4.5"/>`;},{rev:true});
 const spark=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-14L4-5L14-5L6 2L9 12L0 6L-9 12L-6 2L-14-5L-4-5Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/></g>`;
-const tag=(x,y,text,col)=>{const w=text.length*8.2+24;col=col||C.ink;return `<g><rect x="${f1(x-w/2)}" y="${y}" width="${f1(w)}" height="26" rx="13" fill="#fff" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">${text}</text></g>`;};
 const pill=(x,y,w,text,col)=>`<g><rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${x+w/2}" y="${y+21}" text-anchor="middle" font-size="16" font-weight="800" fill="${col}">${text}</text></g>`;
 const HEAD=`<path d="M478 458L478 392" stroke="${C.off}" stroke-width="5" stroke-linecap="round" marker-end="url(#ah-blue)" fill="none"/><text x="466" y="406" text-anchor="end" font-size="13" font-weight="800" fill="${C.ink}" stroke="#fff" stroke-width="4" paint-order="stroke">Offense<tspan x="466" dy="15">heads</tspan><tspan x="466" dy="15">this way</tspan></text>`;
 const DIRARROW=RAW(HEAD);
@@ -180,12 +179,6 @@ OS3:{dur:3.0,view:[0,0,500,345],verdict:['ok','✅ OK: started inside, ball in t
  ],
  caps:[[0,'A pass is thrown. Defender 2 has both feet inside the line.'],[0.9,'The ball is in the air, so Defender 2 can step out to steal it.'],[2,'Good steal. OK, because Defender 2 started inside!']]},
 
-SC:{dur:0,view:[0,0,500,330],verdict:['info','🏀 How many points?'],alt:'Top-down half court showing a free-throw line worth one point, the area inside the 3-point line worth two points, and the area behind the 3-point line worth three points.',
- items:[
-  RAW(`<g font-weight="900" text-anchor="middle"><circle cx="250" cy="190" r="19" fill="${C.gold}" stroke="${C.ink}" stroke-width="2.5"/><text x="250" y="198" font-size="22" fill="${C.ink}">1</text><circle cx="120" cy="105" r="21" fill="${C.off}" stroke="#fff" stroke-width="2.5"/><text x="120" y="113" font-size="24" fill="#fff">2</text><circle cx="380" cy="105" r="21" fill="${C.off}" stroke="#fff" stroke-width="2.5"/><text x="380" y="113" font-size="24" fill="#fff">2</text><circle cx="80" cy="255" r="23" fill="${C.ink}" stroke="#fff" stroke-width="2.5"/><text x="80" y="264" font-size="26" fill="#fff">3</text><circle cx="420" cy="255" r="23" fill="${C.ink}" stroke="#fff" stroke-width="2.5"/><text x="420" y="264" font-size="26" fill="#fff">3</text></g>`+tag(250,214,'free throw = 1',C.ink)+tag(120,134,'inside the line = 2',C.off)+tag(380,134,'inside the line = 2',C.off)+tag(110,284,'behind the line = 3',C.ink)+tag(390,284,'behind the line = 3',C.ink)),
- ],
- caps:[[0,'Free throw = 1 point. Inside the 3-point line = 2 points. Both feet behind the line = 3 points.']]},
-
 OB1:{dur:4.0,view:[0,330,500,290],verdict:['ok','✅ OK: keep moving forward'],alt:'Top-down view of the middle of the court. A dribbler crosses half court and keeps going toward the basket.',
  items:[
   DIRARROW,
@@ -205,31 +198,6 @@ OB2:{dur:4.2,view:[0,330,500,290],verdict:['bad','❌ OVER-AND-BACK: dribbled ba
  ],
   caps:[[0,'The team crosses half court.'],[1.8,'Now the ball is in the front court.'],[2.4,'The dribbler goes back over the half-court line…'],[3.7,'Over-and-back! Turnover.']]},
 
-OOB1:{dur:3.6,view:[0,180,280,280],verdict:['bad','❌ OUT: the ball touched the line'],alt:'Top-down view of the sideline. A dribbler\'s ball rolls out and touches the sideline.',altq:'Top-down view of the sideline. A player is dribbling near the line. Watch the ball.',
- items:[
-  O('1',[[0,90,250],[2.2,70,250],[3.6,70,250]]),
-  BL([[0,108,252],[1.6,108,252],[2.4,18,252],[3.6,8,252]],{bounce:[[0,2.2]]}),
-  D('1',st(140,210)),
-  BU(150,300,'OUT!',{vis:[2.4,9],rev:true,z:16}),
- ],
- caps:[[0,'The dribbler is near the sideline.'],[1.6,'The ball rolls toward the line…'],[2.4,'The ball touched the line. Out of bounds. The other team gets it.']]},
-OOB2:{dur:3.4,view:[0,180,280,280],verdict:['bad','❌ OUT: a foot touched the line'],alt:'Top-down view of the sideline. A player with the ball steps on the sideline.',altq:'Top-down view of the sideline. A player is holding the ball near the line. Watch the feet.',
- items:[
-  O('1',[[0,80,250],[1.8,80,250],[2.6,28,250],[3.4,28,250]]),
-  BL([[0,96,246],[1.8,96,246],[2.6,44,246],[3.4,44,246]]),
-  D('1',st(140,210)),
-  BU(150,300,'OUT!',{vis:[2.6,9],rev:true,z:16}),
- ],
- caps:[[0,'The player has the ball near the sideline.'],[1.8,'Watch the feet…'],[2.6,'A foot touched the line. The player is out, even with the ball in hand.']]},
-TU1:{dur:0,view:[80,180,340,260],verdict:['info','🤝 TIE-UP: the possession arrow decides'],alt:'Top-down view. Two players from opposite teams both hold the same ball. The possession arrow shows whose turn it is.',altq:'Top-down view. Two players both have their hands on the same ball.',
- items:[
-  O('1',st(210,300)),
-  D('2',st(290,300)),
-  BL(st(250,300)),
-  TX(250,230,'Both hands on the ball',{z:18}),
-  RAW(`<g transform="translate(250 360)"><polygon points="0,-16 28,0 0,16" fill="${C.gold}" stroke="${C.ink}" stroke-width="2.5"/><text x="40" y="6" font-size="16" font-weight="800" fill="${C.ink}">arrow</text></g>`,{rev:true}),
- ],
- caps:[[0,'Two players grab the ball at the same time. The possession arrow shows whose turn it is. Then the arrow flips.']]},
 OBR:{dur:3.8,view:[0,330,500,290],verdict:['ok','✅ OK: the player ran back. The ball stayed across.'],alt:'Top-down view of the middle of the court. After the ball is across half court, a player without the ball runs back, and the ball stays in the front court.',
  items:[
   DIRARROW,
