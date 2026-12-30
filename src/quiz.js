@@ -1,6 +1,6 @@
 const TF=['True','False'];
 const CALL=['OK','Traveling','Double dribble'];
-const LESSON={travel:'Traveling',double:'Double dribble',three:'3 seconds',fouls:'Fouls',freethrows:'Free throws',half:'Half-court defense',press:'The press rule',outside:'2 outside the arc',scoring:'Scoring',oob:'Out of bounds',overback:'Over-and-back',poss:'Possession'};
+const LESSON={travel:'Traveling',double:'Double dribble',three:'3 seconds',fouls:'Fouls',freethrows:'Free throws',half:'Half-court defense',press:'The press rule',outside:'2 outside the arc',overback:'Over and Back'};
 
 const QUESTIONS=[
  {id:'T1',tag:'travel',lesson:'travel',q:'True or false: You are holding the ball. You can walk or run with it as long as you don\'t dribble.',o:TF,a:1,why:'Once you stop dribbling, you can\'t walk or run with the ball. Pivot, pass, or shoot!'},
@@ -55,11 +55,8 @@ const QUESTIONS=[
  {id:'O4',tag:'outside',lesson:'outside',q:'True or false: A pass is in the air. A defender with one foot outside counts as inside and can step out to steal it.',o:TF,a:1,why:'Both feet have to be inside when the ball is in the air. A foot on the line counts as outside.'},
  {id:'O5',tag:'outside',lesson:'outside',q:'A 3rd defender goes outside while the offense holds the ball. What happens the first time?',o:['The ref gives a warning','The offense gets 2 free throws','The defender is out of the game','The offense gets a point'],a:0,why:'The first time is a warning. If it keeps happening, the ref blows the whistle and the team that did not break the rule passes the ball in from out of bounds.'},
 
- {id:'B1',tag:'basics',lesson:'scoring',q:'A player makes a shot with both feet behind the 3-point line. How many points is it worth?',o:['1','2','3'],a:2,why:'Behind the line = 3 points. Inside the line = 2. Free throw = 1.'},
- {id:'B2',tag:'basics',lesson:'oob',q:'The ball goes out of bounds and you touched it last. Who gets the ball?',o:['The other team','Your team again','Jump ball'],a:0,why:'The team that did NOT touch the ball last gets it.'},
- {id:'B3',tag:'basics',lesson:'overback',scene:'OB2',q:'Watch the play. What\'s the call?',o:['OK','Over-and-back','Double dribble'],a:1,why:'Once your team has the ball past half court, it can\'t go back over the half-court line.'},
+ {id:'B3',tag:'basics',lesson:'overback',scene:'OB2',q:'Watch the play. What\'s the call?',o:['OK','Over and Back','Double dribble'],a:1,why:'Once your team has the ball past half court, it can\'t go back over the half-court line.'},
  {id:'B4',tag:'basics',lesson:'overback',q:'True or false: The ball is across half court. You can dribble it back over the line.',o:TF,a:1,why:'The ball can\'t go back over half court. A player can still run back.'},
- {id:'B5',tag:'basics',lesson:'poss',q:'True or false: When two players both grab the ball (a tie-up), the possession arrow decides who gets it.',o:TF,a:0,why:'The teams take turns getting the ball. The arrow shows whose turn it is.'},
 ];
 
 const QUIZ_LEN=15;
@@ -125,7 +122,7 @@ function initQuiz(root){
     });
     if(scene)scene.reveal();
     const last=i===list.length-1;
-    root.querySelector('.fb').innerHTML=`<div class="feedback ${ok?'ok':'bad'}"><h4>${ok?'✅ Nice! That\'s right.':'❌ Not quite.'}</h4><p>${esc(q.why)}</p><p><a href="#${q.lesson==='scoring'||q.lesson==='oob'||q.lesson==='overback'||q.lesson==='poss'?'basics-'+q.lesson:q.lesson}">📖 Review: ${LESSON[q.lesson]}</a></p></div><div class="qbtns"><button type="button" class="btn dark" data-act="next">${last?'See my score':'Next question →'}</button></div>`;
+    root.querySelector('.fb').innerHTML=`<div class="feedback ${ok?'ok':'bad'}"><h4>${ok?'✅ Nice! That\'s right.':'❌ Not quite.'}</h4><p>${esc(q.why)}</p><p><a href="#${q.lesson==='overback'?'basics-'+q.lesson:q.lesson}">📖 Review: ${LESSON[q.lesson]}</a></p></div><div class="qbtns"><button type="button" class="btn dark" data-act="next">${last?'See my score':'Next question →'}</button></div>`;
     const nb=root.querySelector('[data-act=next]');
     nb.addEventListener('click',()=>{i++;show();root.scrollIntoView({block:'start',behavior:'smooth'});});
     nb.focus({preventScroll:true});
@@ -146,7 +143,7 @@ function initQuiz(root){
     if(missed.length){
       const seen={};
       missed.forEach(q=>seen[q.lesson]=1);
-      html+=`<div class="missed"><strong>Rules to review:</strong><ul>${Object.keys(seen).map(k=>`<li><a href="#${['scoring','oob','overback','poss'].includes(k)?'basics-'+k:k}">${LESSON[k]}</a></li>`).join('')}</ul></div>`;
+      html+=`<div class="missed"><strong>Rules to review:</strong><ul>${Object.keys(seen).map(k=>`<li><a href="#${k==='overback'?'basics-'+k:k}">${LESSON[k]}</a></li>`).join('')}</ul></div>`;
     }
     html+=`<div class="qbtns">${missed.length?'<button type="button" class="btn dark" data-act="retry">💪 Retry my misses</button>':''}<button type="button" class="btn dark" data-act="again">🔄 New quiz</button></div>`;
     root.innerHTML=html;
