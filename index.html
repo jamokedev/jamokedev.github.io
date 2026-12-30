@@ -471,7 +471,7 @@ footer.foot .btn{margin-top:6px}
     <div class="chip"><div class="n">1</div><p>Shot went in AND you were fouled. The basket counts, plus 1 free throw.</p></div>
   </div>
   <h4 class="sub-h">⭐ Our league rule: stay on the block!</h4>
-  <p class="rule-line">Players on the lane stay on their block until the ball touches the rim.</p>
+  <p class="rule-line">Line up outside the lane on your block, and stay there until the ball touches the rim.</p>
   <div class="pair">
     <div data-scene="FT1"></div>
     <div data-scene="FT2"></div>
@@ -489,7 +489,7 @@ footer.foot .btn{margin-top:6px}
   </div>
   <div class="dd">
     <div class="do"><h4>✅ OK</h4><ul>
-      <li>Wait on your block while the ball is in the air.</li>
+      <li>Line up outside the lane on your block, then wait while the ball is in the air.</li>
       <li>Go for the rebound as soon as the ball touches the rim.</li>
       <li>Shooter: stay behind the line until the ball touches the rim.</li>
     </ul></div>
@@ -1163,32 +1163,34 @@ S3B:{dur:4.2,view:[0,0,500,380],verdict:['bad','❌ 3 SECONDS in the lane'],alt:
  ],
  caps:[[0,'Player 2 is in the lane. The count starts.'],[2.9,'3 seconds in the lane. Turnover!']]},
 
-FT1:{dur:4.0,view:[0,0,500,330],verdict:['ok','✅ LEGAL: everyone waits for the rim'],alt:'Top-down view of a free throw. Players stay on their spots along the lane until the ball touches the rim, then move in for the rebound.',
+FT1:{dur:4.0,view:[0,0,500,330],verdict:['ok','✅ LEGAL: everyone waits for the rim'],alt:'Top-down view of a free throw. Players start outside the lane on their spots, stay there until the ball touches the rim, then move in for the rebound.',
  items:[
-  RAW(`<rect x="174" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="306" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="150" y="92" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="350" y="92" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
+  LANEBOX,
+  RAW(`<rect x="150" y="64" width="34" height="22" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="316" y="64" width="34" height="22" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="78" y="80" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="422" y="80" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
   O('1',st(250,208)),
   BL([[0,264,200],[0.6,264,200],[1.9,250,60],[2.4,284,96],[4,284,96]]),
-  D('2',[[0,208,75],[1.9,208,75],[2.7,232,96],[4,232,96]]),
-  D('3',[[0,292,75],[1.9,292,75],[2.7,274,88],[4,274,88]]),
-  O('2',[[0,208,110],[1.9,208,110],[2.7,226,114],[4,226,114]]),
-  O('3',[[0,292,110],[1.9,292,110],[2.7,278,116],[4,278,116]]),
+  D('2',[[0,168,75],[1.9,168,75],[2.7,232,96],[4,232,96]]),
+  D('3',[[0,332,75],[1.9,332,75],[2.7,274,88],[4,274,88]]),
+  O('2',[[0,168,115],[1.9,168,115],[2.7,226,114],[4,226,114]]),
+  O('3',[[0,332,115],[1.9,332,115],[2.7,278,116],[4,278,116]]),
   TX(250,290,[[0.1,'Stay on your block!',C.warn],[1.9,'🔔 Rim touched. GO!',C.ok]],{z:20,rev:true}),
  ],
- caps:[[0,'The shooter is at the line. Everyone else stays on their block.'],[0.6,'The ball is in the air. Nobody moves yet!'],[1.9,'The ball touches the rim. Now everyone can go for the rebound!']]},
-FT2:{dur:4.0,view:[0,0,500,330],verdict:['bad','❌ TOO EARLY: left the block before the rim'],alt:'Top-down view of a free throw. One player leaves the block while the ball is still in the air.',altq:'Top-down view of a free throw. Players are lined up on the blocks. Watch when they move.',
+ caps:[[0,'The shooter is at the line. Everyone else starts outside the lane, on their block.'],[0.6,'The ball is in the air. Nobody moves yet!'],[1.9,'The ball touches the rim. Now everyone can go for the rebound!']]},
+FT2:{dur:4.0,view:[0,0,500,330],verdict:['bad','❌ TOO EARLY: left the block before the rim'],alt:'Top-down view of a free throw. Players start outside the lane on their blocks. One player leaves the block while the ball is still in the air.',altq:'Top-down view of a free throw. Players start outside the lane on the blocks. Watch when they move.',
  items:[
-  RAW(`<rect x="174" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="306" y="66" width="20" height="18" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="150" y="92" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="350" y="92" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
+  LANEBOX,
+  RAW(`<rect x="150" y="64" width="34" height="22" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="316" y="64" width="34" height="22" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="78" y="80" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="422" y="80" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
   O('1',st(250,208)),
   BL([[0,264,200],[0.6,264,200],[1.9,250,60],[2.4,284,96],[4,284,96]]),
-  D('2',[[0,208,75],[1.9,208,75],[2.7,232,96],[4,232,96]]),
-  D('3',[[0,292,75],[1.9,292,75],[2.7,274,88],[4,274,88]]),
-  O('2',[[0,208,110],[1,208,110],[1.5,236,84],[4,236,84]]),
-  O('3',[[0,292,110],[1.9,292,110],[2.7,278,116],[4,278,116]]),
-  ringFollow([[0,208,110],[1,208,110],[1.5,236,84],[4,236,84]],C.bad,1.1),
+  D('2',[[0,168,75],[1.9,168,75],[2.7,232,96],[4,232,96]]),
+  D('3',[[0,332,75],[1.9,332,75],[2.7,274,88],[4,274,88]]),
+  O('2',[[0,168,115],[1,168,115],[1.5,236,84],[4,236,84]]),
+  O('3',[[0,332,115],[1.9,332,115],[2.7,278,116],[4,278,116]]),
+  ringFollow([[0,168,115],[1,168,115],[1.5,236,84],[4,236,84]],C.bad,1.1),
   TX(250,290,[[0.1,'Stay on your block!',C.warn],[1.5,'Too early!',C.bad]],{z:20,vis:[0,1.9],rev:true}),
   BU(110,150,'TOO\nEARLY!',{vis:[1.5,9],rev:true,z:16}),
  ],
- caps:[[0,'The shooter is at the line. Everyone else should stay on their block.'],[1,'A player steps in while the ball is still in the air!'],[1.9,'The ball hasn\'t touched the rim yet. Too early. The ref warns first. If it keeps happening, the team that did not break the rule passes the ball in from out of bounds.']]},
+ caps:[[0,'The shooter is at the line. Everyone else should start outside the lane, on their block.'],[1,'A player steps in while the ball is still in the air!'],[1.9,'The ball hasn\'t touched the rim yet. Too early. The ref warns first. If it keeps happening, the team that did not break the rule passes the ball in from out of bounds.']]},
 
 HC1:{dur:5.4,view:[0,330,500,290],verdict:['ok','✅ LEGAL: wait for the ball to cross half court'],alt:'Top-down view of the middle of the court. Defenders wait on their side of the half-court line. They guard the dribbler only after the ball crosses half court.',
  items:[
