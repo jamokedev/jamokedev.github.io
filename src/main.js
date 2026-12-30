@@ -2,29 +2,22 @@
   const scenes=[];
   document.querySelectorAll('[data-scene]').forEach(el=>{
     const d=SCENES[el.dataset.scene];
-    if(d)scenes.push(new Scene(d,el));
+    if(d)scenes.push(new Scene(d,el,{lesson:true}));
   });
   const pc=document.getElementById('presscheck');
   if(pc)initPressCheck(pc);
   const at=document.getElementById('arctry');
   if(at)initArcTry(at);
+  const sc=document.getElementById('stepcount');
+  if(sc)initStepCount(sc);
+  const pv=document.getElementById('pivotdrag');
+  if(pv)initPivotDrag(pv);
+  const ln=document.getElementById('lanestep');
+  if(ln)initLaneStep(ln);
+  const ft=document.getElementById('fttiming');
+  if(ft)initFtTiming(ft);
   const q=document.getElementById('quiz');
   if(q)initQuiz(q);
-
-  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce&&'IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{
-      es.forEach(e=>{
-        if(e.isIntersecting){
-          const s=scenes.find(x=>x.host===e.target);
-          if(s&&s.dur&&!s.started){s.started=true;s.restart();}
-          io.unobserve(e.target);
-        }
-      });
-    },{threshold:0.7});
-    scenes.forEach(s=>{if(s.dur)io.observe(s.host);});
-  }
-
 
   const pages={};
   document.querySelectorAll('.page').forEach(el=>{pages[el.dataset.page]=el;});
@@ -46,6 +39,13 @@
   }
   function go(id,push){
     if(!id)id='top';
+    if(id==='parents'){
+      const note=document.getElementById('parents');
+      showPage('home');
+      if(note){note.open=true;note.scrollIntoView({block:'start'});}
+      if(push&&location.hash!=='#parents')history.pushState(null,'','#parents');
+      return;
+    }
     let name=pageTops[id],target=null;
     if(!name){
       target=document.getElementById(id);

@@ -1,0 +1,5 @@
+exclude:
+  - REVIEW_RULES.md
+  - build.py
+  - src
+  - README.md
