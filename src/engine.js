@@ -26,7 +26,36 @@ function courtMarkup(){
   `<text x="12" y="461" font-size="13" font-weight="800" fill="${L}" opacity=".75">HALF-COURT LINE</text>`+
   `<rect x="2" y="2" width="496" height="636" fill="none" stroke="${L}" stroke-width="4"/>`;
 }
+function fullCourtMarkup(){
+  const L=C.line,H=940,half=470;
+  const hoop=(boardY,neckY,rimY)=>
+    `<line x1="220" y1="${boardY}" x2="280" y2="${boardY}" stroke="#5A5A5A" stroke-width="5"/>`+
+    `<line x1="250" y1="${boardY}" x2="250" y2="${neckY}" stroke="#E4572E" stroke-width="3"/>`+
+    `<circle cx="250" cy="${rimY}" r="9" fill="none" stroke="#E4572E" stroke-width="3.5"/>`;
+  return `<rect width="500" height="${H}" fill="${C.floor}"/>`+
+  `<rect x="190" y="0" width="120" height="190" fill="${C.paint}" stroke="${L}" stroke-width="3"/>`+
+  `<path d="M190 190A60 60 0 0 0 310 190" fill="none" stroke="${L}" stroke-width="3"/>`+
+  `<path d="M190 190A60 60 0 0 1 310 190" fill="none" stroke="${L}" stroke-width="3" stroke-dasharray="8 7"/>`+
+  `<path d="M${ARC.l} 0V${ARC.cy}A${ARC.r} ${ARC.r} 0 0 0 ${ARC.rt} ${ARC.cy}V0" fill="none" stroke="${L}" stroke-width="3.5"/>`+
+  `<rect x="178" y="70" width="12" height="10" fill="${L}"/><rect x="310" y="70" width="12" height="10" fill="${L}"/>`+
+  `<path d="M180 110h10M180 140h10M180 170h10M310 110h10M310 140h10M310 170h10" stroke="${L}" stroke-width="2.5"/>`+
+  hoop(40,44,52.5)+
+  `<rect x="190" y="${H-190}" width="120" height="190" fill="${C.paint}" stroke="${L}" stroke-width="3"/>`+
+  `<path d="M190 ${H-190}A60 60 0 0 1 310 ${H-190}" fill="none" stroke="${L}" stroke-width="3"/>`+
+  `<path d="M190 ${H-190}A60 60 0 0 0 310 ${H-190}" fill="none" stroke="${L}" stroke-width="3" stroke-dasharray="8 7"/>`+
+  `<path d="M${ARC.l} ${H}V${H-ARC.cy}A${ARC.r} ${ARC.r} 0 0 1 ${ARC.rt} ${H-ARC.cy}V${H}" fill="none" stroke="${L}" stroke-width="3.5"/>`+
+  `<rect x="178" y="${H-80}" width="12" height="10" fill="${L}"/><rect x="310" y="${H-80}" width="12" height="10" fill="${L}"/>`+
+  `<path d="M180 ${H-110}h10M180 ${H-140}h10M180 ${H-170}h10M310 ${H-110}h10M310 ${H-140}h10M310 ${H-170}h10" stroke="${L}" stroke-width="2.5"/>`+
+  hoop(H-40,H-44,H-52.5)+
+  `<line x1="0" y1="${half}" x2="500" y2="${half}" stroke="${L}" stroke-width="4"/>`+
+  `<circle cx="250" cy="${half}" r="60" fill="none" stroke="${L}" stroke-width="3"/>`+
+  `<text x="12" y="${half-9}" font-size="13" font-weight="800" fill="${L}" opacity=".75">HALF-COURT LINE</text>`+
+  `<text x="250" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="${L}" opacity=".75">BASKET THE DEFENSE PROTECTS</text>`+
+  `<text x="250" y="${H-12}" text-anchor="middle" font-size="13" font-weight="800" fill="${L}" opacity=".75">OFFENSE BASELINE</text>`+
+  `<rect x="2" y="2" width="496" height="${H-4}" fill="none" stroke="${L}" stroke-width="4"/>`;
+}
 const COURT=courtMarkup();
+const FULLCOURT=fullCourtMarkup();
 const PLAIN=`<rect width="500" height="640" fill="${C.floor}"/>`;
 
 function at(k,t){

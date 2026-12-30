@@ -139,15 +139,19 @@ HC2:{dur:3.6,view:[0,330,500,290],verdict:['bad','❌ TOO EARLY: guarded before 
  ],
   caps:[[0.8,'A defender runs past half court to guard the dribbler.'],[2,'The ball hasn\'t crossed half court yet. The ref warns first. If it keeps happening, the team that did not break the rule passes the ball in from out of bounds.']]},
 
-PR1:{dur:0,view:[0,330,500,290],verdict:['info','🔒 THIS IS A PRESS: only allowed late in the game'],alt:'Top-down view of the middle of the court. Defenders are guarding in the far half of the court, in front of the offense, before the ball crosses half court.',
+PR1:{dur:0,view:[0,0,500,940],bg:FULLCOURT,verdict:['info','🔒 THIS IS A PRESS: only allowed late in the game'],alt:'Top-down full court. Three defenders press near the offense baseline, one defender waits at half court, and one defender stays back deep near the basket the defense is protecting.',
  items:[
   DIRARROW,
-  O('2',st(95,580)),O('3',st(405,580)),O('4',st(185,565)),O('5',st(315,565)),
-  O('1',st(250,592)),BL(st(266,594)),
-  D('1',st(250,520)),D('2',st(150,530)),D('3',st(350,530)),D('4',st(95,525)),D('5',st(405,525)),
-  TX(250,352,'Defenders chase the ball in the FAR half,\nbefore it crosses half court.',{z:17}),
+  O('2',st(95,850)),O('3',st(405,850)),O('4',st(125,545)),O('5',st(375,545)),
+  O('1',st(250,888)),BL(st(266,890)),
+  D('1',st(250,838)),D('2',st(130,818)),D('3',st(370,818)),
+  D('4',st(250,448)),
+  D('5',st(250,155)),
+  TX(250,768,'Three press near the baseline',{z:16}),
+  TX(78,430,'One at half court',{z:15,a:'start'}),
+  TX(360,158,'One back deep',{z:15,a:'start'}),
  ],
- caps:[[0,'A press means guarding before the offense crosses half court. In our league, this is only allowed in the last 4 minutes (and only if the score allows it).']]},
+ caps:[[0,'A press means guarding before the offense crosses half court. Three defenders press near the baseline, one waits at half court, and one stays back deep. In our league, this is only allowed in the last 4 minutes (and only if the score allows it).']]},
 
 OS1:{dur:0,view:[0,0,500,345],verdict:['ok','✅ OK: only 2 defenders outside'],alt:'Top-down half court. Five defenders. Exactly two of them are outside the 3-point line. Three are inside.',
  items:[
