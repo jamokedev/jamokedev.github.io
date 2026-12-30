@@ -77,6 +77,7 @@ function travelScene(legal){
     dur,view:[0,0,500,330],bg:BG_HOOP,
     verdict:legal?['ok','✅ LEGAL: 2 steps, then shoot']:['bad','❌ TRAVELING: 3 steps with the ball'],
     alt:legal?'Side view of a stick figure player. The player dribbles, picks up the ball, takes two steps, and shoots a layup.':'Side view of a stick figure player. The player dribbles, picks up the ball, then takes three steps while still holding it.',
+    altq:legal?'Side view of a stick figure player. The player dribbles, then picks up the ball. Watch the feet.':'Side view of a stick figure player. The player dribbles, then picks up the ball. Watch the feet.',
     items,
     caps:legal?
       [[0,'Dribble up the court.'],[TG,'Pick up the ball. The dribble is over.'],[t1,'Step 1…'],[t2,'Step 2…'],[tApex-0.3,'…and shoot! Two steps, then shoot. Legal!']]:
@@ -108,7 +109,7 @@ function dribbleScene(legal){
   const held=t=>heldAt(F,t);
   const pickup=blendBall(TG,0.26,follow1,held);
   const items=[F];
-  let ball,label,caps,verdict,alt,dur;
+  let ball,label,caps,verdict,alt,altq,dur;
   if(legal){
     const bB=GB(-1,380,STANCE([62,98]),0);
     bB.seg(5,STANCE([62,98]),1,null,'END');
@@ -123,6 +124,7 @@ function dribbleScene(legal){
     caps=[[0,'The player dribbles.'],[TG,'Stop dribbling. Now you can only pass, shoot, or pivot.'],[tRel-0.1,'Pass to a teammate. Legal!']];
     verdict=['ok','✅ LEGAL: stop dribbling, then pass'];
     alt='Side view of two stick figure players. One dribbles in place, stops and holds the ball, then passes it to a teammate.';
+    altq=alt;
     dur=tCatch+0.9;
   }else{
     const t2=tHold+0.12;
@@ -134,10 +136,11 @@ function dribbleScene(legal){
     caps=[[0,'The player dribbles.'],[TG,'Stop dribbling. The dribble is over.'],[tHold,'Start dribbling again…'],[tHold+0.45,'Double dribble! Turnover.']];
     verdict=['bad','❌ DOUBLE DRIBBLE: dribbled again'];
     alt='Side view of a stick figure player. The player dribbles, stops and holds the ball, then starts dribbling again.';
+    altq='Side view of a stick figure player. The player dribbles, then holds the ball. Watch what happens next.';
     dur=4.6;
   }
   items.push(BALLFN(ball),label);
-  return {dur,view:[0,0,500,330],bg:BG_OPEN,verdict,alt,items,caps};
+  return {dur,view:[0,0,500,330],bg:BG_OPEN,verdict,alt,altq,items,caps};
 }
 
 function ik2(sh,T,d){
@@ -212,7 +215,7 @@ function faceOffScene(push){
   const items=[FB,FA,ball];
   let verdict,alt,caps;
   if(push){
-    items.push(RAW(t=>t>=tp&&t<tp+0.5?spark(f1(T[0]-4),f1(T[1]-2)):''));
+    items.push(RAW(t=>t>=tp&&t<tp+0.5?spark(f1(T[0]-4),f1(T[1]-2)):'',{rev:true}));
     items.push(LABEL([[0,'The dribbler drives at a defender.',C.ink],[tp-0.3,'',C.ink]],{x:230}));
     items.push(LABEL([[tp-0.3,'The dribbler shoves with an arm…',C.ink],[tp+0.35,'Pushing off! Not OK.',C.warn]],{x:230,rev:true}));
     items.push(BU(150,140,'OFFENSIVE\nFOUL!',{vis:[tp+0.3,99],rev:true,c:C.warn}));
@@ -256,7 +259,7 @@ function reachFoulScene(){
     if(t<tc)return '';
     const m=forearmMid(A.F,t);
     return spark(f1(m[0]+6),f1(m[1]-2));
-  });
+  },{rev:true});
   return {
     dur,view:[0,0,500,330],bg:BG_HOOP,
     verdict:['foul','🚫 FOUL: reaching in'],
@@ -318,7 +321,7 @@ function shootFoulScene(){
     [tf+0.3,t=>{const s=(t-tf)/0.3;return [p1[0]+150+30*s,fy-22*4*s*(1-s)];}],
     [999,()=>[p1[0]+180,fy]]
   ]);
-  const contact=RAW(t=>t>=tc&&t<tc+0.6?spark(f1(T[0]-6),f1(T[1]-4)):'');
+  const contact=RAW(t=>t>=tc&&t<tc+0.6?spark(f1(T[0]-6),f1(T[1]-4)):'',{rev:true});
   return {
     dur,view:[0,0,500,330],bg:BG_HOOP,
     verdict:['foul','🚫 SHOOTING FOUL: free throws!'],
@@ -328,7 +331,7 @@ function shootFoulScene(){
       LABEL([[0,'A player goes up to shoot.',C.ink],[tc,'',C.ink]],{x:200}),
       LABEL([[tc,'The defender hits the shooter\'s arm.',C.warn]],{x:200,rev:true}),
       BU(120,130,'SHOOTING\nFOUL!',{vis:[tc,99],rev:true,c:C.warn})],
-    caps:[[0,'A player goes up for a shot.'],[tc,'A defender hits the shooter\'s arm.'],[tc+0.8,'Contact on a shooter = shooting foul. The shooter gets free throws!']]
+    caps:[[0,'A player goes up for a shot.'],[tc,'A defender hits the shooter\'s arm.'],[tc+0.8,'Hitting the shooter\'s arm is a shooting foul. The shooter gets free throws!']]
   };
 }
 

@@ -88,15 +88,23 @@ function drawItem(it,t){
   return '';
 }
 
+function sceneLabel(d,quiz){
+  if(quiz)return d.altq||d.alt||'A basketball play. Watch it, then make the call.';
+  return d.alt||'';
+}
+
 class Scene{
   constructor(d,host,o){
     o=o||{};
-    this.d=d;this.quiz=!!o.quiz;this.rev=!this.quiz;this.dur=d.dur||0;this.t=this.dur;this.raf=0;this.playing=false;
+    this.d=d;this.quiz=!!o.quiz;this.lesson=!!o.lesson;this.rev=false;this.called=false;
+    this.dur=d.dur||0;this.t=0;this.raf=0;this.playing=false;this.lastCap='';
     const v=d.view||[0,0,500,380],moving=this.dur>0;
+    const call=this.lesson?this.callMarkup():'';
     host.classList.add('scene-card');
     host.innerHTML=`<div class="verdict"></div>`+
-      `<svg viewBox="${v.join(' ')}" role="img" aria-label="${esc((this.quiz&&d.altq)||d.alt||'')}" focusable="false">${d.bg||(d.plain?PLAIN:COURT)}<g class="dyn"></g></svg>`+
-      (moving?`<div class="ctl"><button type="button" class="play">▶ Play</button><input class="scrub" type="range" min="0" max="${Math.round(this.dur*100)}" value="${Math.round(this.dur*100)}" aria-label="Move through the animation"></div>`:'')+
+      `<svg viewBox="${v.join(' ')}" role="img" aria-label="${esc(sceneLabel(d,this.quiz||this.lesson))}" focusable="false">${d.bg||(d.plain?PLAIN:COURT)}<g class="dyn"></g></svg>`+
+      (moving?`<div class="ctl"><button type="button" class="play">▶ Play</button><input class="scrub" type="range" min="0" max="${Math.round(this.dur*100)}" value="0" aria-label="Move through the animation"></div>`:'')+
+      call+
       `<p class="cap" aria-live="polite"></p>`;
     this.host=host;
     this.dyn=host.querySelector('.dyn');
@@ -104,11 +112,31 @@ class Scene{
     this.cap=host.querySelector('.cap');
     this.btn=host.querySelector('.play');
     this.scrub=host.querySelector('.scrub');
+    this.callBox=host.querySelector('.callit');
     if(this.btn){
       this.btn.addEventListener('click',()=>this.play());
       this.scrub.addEventListener('input',()=>{this.pause();this.t=this.scrub.value/100;this.draw();});
     }
+    if(this.callBox){
+      this.callBox.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>this.makeCall(b.dataset.call)));
+    }
     this.draw();
+  }
+  callMarkup(){
+    const v=this.d.verdict,kind=v?v[0]:'info';
+    if(kind==='info'){
+      return `<div class="callit"><p>Look at the picture. Then tap to see the note.</p><div class="call-btns"><button type="button" class="btn dark small" data-call="show">Show the note</button></div></div>`;
+    }
+    const foul=kind==='foul';
+    return `<div class="callit"><p>What's the call?</p><div class="call-btns">`+
+      `<button type="button" class="btn dark small" data-call="ok">${foul?'No foul':'Legal'}</button>`+
+      `<button type="button" class="btn dark small" data-call="bad">${foul?'Foul':'Not OK'}</button>`+
+      `</div></div>`;
+  }
+  setCap(text){
+    if(this.lastCap===text)return;
+    this.lastCap=text;
+    this.cap.textContent=text;
   }
   draw(){
     const t=this.t,out=[];
@@ -127,25 +155,33 @@ class Scene{
       this.vd.style.display=v?'':'none';
       let c='';
       for(const e of this.d.caps||[])if(t>=e[0])c=e[1];
-      this.cap.textContent=c;
+      this.setCap(c);
     }else{
       this.vd.className='verdict q';
-      this.vd.textContent='👀 What\'s the call?';
-      this.cap.textContent=this.dur?'Press Play to watch what happens.':'Look closely at the picture.';
+      this.vd.textContent=this.lesson?'👀 Watch, then make the call.':'👀 What\'s the call?';
+      this.vd.style.display='';
+      this.setCap(this.dur?'Press Play to watch what happens.':'Look closely at the picture.');
     }
     if(this.btn&&!this.playing)this.btn.textContent=t>=this.dur-0.02?'↻ Replay':'▶ Play';
   }
-  play(){
+  play(thenReveal){
     if(this.playing){this.pause();return;}
     if(this.t>=this.dur-0.02)this.t=0;
-    this.playing=true;this.btn.textContent='⏸ Pause';
+    this.playing=true;
+    if(thenReveal)this.afterPlay=thenReveal;
+    if(this.btn)this.btn.textContent='⏸ Pause';
     let last=null;
     const step=ts=>{
       if(!this.playing)return;
       if(last===null)last=ts;
       this.t=Math.min(this.dur,this.t+(ts-last)/1000*(this.d.rate||1));last=ts;
       this.draw();
-      if(this.t>=this.dur){this.pause();return;}
+      if(this.t>=this.dur){
+        const done=this.afterPlay;this.afterPlay=null;
+        this.pause();
+        if(done)done();
+        return;
+      }
       this.raf=requestAnimationFrame(step);
     };
     this.raf=requestAnimationFrame(step);
@@ -154,6 +190,26 @@ class Scene{
     this.playing=false;cancelAnimationFrame(this.raf);
     if(this.btn)this.btn.textContent=this.t>=this.dur-0.02?'↻ Replay':'▶ Play';
   }
-  reveal(){this.rev=true;this.pause();this.t=this.dur;this.draw();}
+  makeCall(){
+    if(this.called)return;
+    this.called=true;
+    this.pause();
+    if(this.callBox){
+      this.callBox.querySelectorAll('button').forEach(b=>b.disabled=true);
+      const p=this.callBox.querySelector('p');
+      if(p)p.textContent=this.dur?'Watch the ending.':'Here is the call.';
+    }
+    const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(this.dur&&!reduce){
+      this.t=0;
+      this.play(()=>this.reveal());
+    }else this.reveal();
+  }
+  reveal(){
+    this.rev=true;this.pause();this.t=this.dur;this.draw();
+    const svg=this.host.querySelector('svg');
+    if(svg&&this.d.alt)svg.setAttribute('aria-label',this.d.alt);
+    if(this.callBox)this.callBox.hidden=true;
+  }
   restart(){if(this.dur){this.t=0;this.playing=false;this.play();}}
 }
