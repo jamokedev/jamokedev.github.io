@@ -75,7 +75,7 @@ function initArcTry(root){
       else{cls='ok';msg='🏀 Ball is up! Defenders who started with both feet inside (green ring) may step out to steal it. After the play, get back inside.';}
     }else{
       if(outs.length>2){cls='bad';msg=`❌ Too many! ${outs.length} defenders have a foot outside the line. Only 2 are allowed. Drag one back inside.`;}
-      else{cls='ok';msg=`✅ Legal! ${outs.length} defender${outs.length===1?' has':'s have'} a foot outside the line (2 allowed). A foot on the line counts as outside.`;}
+      else{cls='ok';msg=`✅ OK! ${outs.length} defender${outs.length===1?' has':'s have'} a foot outside the line (2 allowed). A foot on the line counts as outside.`;}
     }
     res.className='result '+cls;res.textContent=msg;
     passBtn.textContent=air?'🙌 Catch the pass':'🏀 Ball is up, steal it';
@@ -116,7 +116,7 @@ function initStepCount(root){
     else{res.className='result info';res.textContent='Keep going, or shoot or pass.';}
   });
   root.querySelector('[data-act=go]').addEventListener('click',()=>{
-    if(n<=2){res.className='result ok';res.textContent='✅ Legal. Up to 2 steps, then shoot or pass.';}
+    if(n<=2){res.className='result ok';res.textContent='✅ OK. Up to 2 steps, then shoot or pass.';}
     else{res.className='result bad';res.textContent='❌ You already took 3 steps. That\'s traveling.';}
   });
   root.querySelector('[data-act=reset]').addEventListener('click',()=>{n=0;show();res.className='result info';res.textContent='';});

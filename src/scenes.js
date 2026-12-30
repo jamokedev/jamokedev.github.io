@@ -44,7 +44,7 @@ const LEGEND_TX=[TX(164,243,'= pivot foot',{a:'start',z:11}),TX(164,271,'= other
 const OS_OFF=[O('1',st(250,312)),O('2',st(95,215)),O('3',st(405,215)),O('4',st(30,40)),O('5',st(250,112)),BL(st(264,308))];
 
 const SCENES={
-TR3:{dur:4.0,view:[130,215,240,190],plain:true,verdict:['ok','✅ LEGAL: pivot foot stays planted'],alt:'Close-up of a player\'s feet. The pivot foot stays in one spot while the other foot swings around it.',
+TR3:{dur:4.0,view:[130,215,240,190],plain:true,verdict:['ok','✅ OK: pivot foot stays planted'],alt:'Close-up of a player\'s feet. The pivot foot stays in one spot while the other foot swings around it.',
  items:[
   RAW(`<path d="M${f1(P0[0]+27*Math.cos(rad(-18)))} ${f1(P0[1]+27*Math.sin(rad(-18)))}A27 27 0 0 0 ${f1(P0[0]+27*Math.cos(rad(132)))} ${f1(P0[1]+27*Math.sin(rad(132)))}" fill="none" stroke="${C.off}" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>`),
   O('',pivLegal(pivBody),{r:19}),
@@ -53,7 +53,7 @@ TR3:{dur:4.0,view:[130,215,240,190],plain:true,verdict:['ok','✅ LEGAL: pivot f
   BL(pivLegal(pivBall)),
   LEGEND,...LEGEND_TX,
  ],
- caps:[[0,'The gold shoe is the pivot foot. It stays planted.'],[0.8,'Spin around on it…'],[3,'The pivot foot never moved. Legal!']]},
+ caps:[[0,'The gold shoe is the pivot foot. It stays planted.'],[0.8,'Spin around on it…'],[3,'The pivot foot never moved. OK!']]},
 TR4:{dur:3.6,view:[130,215,240,190],plain:true,verdict:['bad','❌ TRAVELING: pivot foot slid'],alt:'Close-up of a player\'s feet. The pivot foot slides across the floor while the player holds the ball.',altq:'Close-up of a player\'s feet. The gold shoe is the pivot foot. Watch what that foot does.',
  items:[
   RAW(t=>{const c=at(PF_BAD,t);return t>1?`<line x1="${P0[0]}" y1="${P0[1]}" x2="${f1(c[0])}" y2="${f1(c[1])}" stroke="${C.bad}" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>`:'';}),
@@ -66,7 +66,7 @@ TR4:{dur:3.6,view:[130,215,240,190],plain:true,verdict:['bad','❌ TRAVELING: pi
  ],
  caps:[[0,'The gold shoe is the pivot foot.'],[1,'The player slides the pivot foot across the floor…'],[2.4,'Pivot foot moved. That\'s traveling!']]},
 
-S3A:{dur:4.0,view:[0,0,500,380],verdict:['ok','✅ LEGAL: stepped out in time'],alt:'Top-down court with the lane outlined in gold. A teammate stands in the lane for two seconds, then steps out of the lane.',
+S3A:{dur:4.0,view:[0,0,500,380],verdict:['ok','✅ OK: stepped out in time'],alt:'Top-down court with the lane outlined in gold. A teammate stands in the lane for two seconds, then steps out of the lane.',
  items:[
   LANEBOX,
   O('1',st(250,312)),BL(st(264,308)),
@@ -75,7 +75,7 @@ S3A:{dur:4.0,view:[0,0,500,380],verdict:['ok','✅ LEGAL: stepped out in time'],
   TX(250,182,[[0.9,'1'],[1.9,'2']],{z:64,c:C.ink,vis:[0,2.5]}),
   TX(250,352,[[2.6,'Out! The count starts over.',C.ok]],{z:19,vis:[0,9]}),
  ],
- caps:[[0,'Player 2 is in the lane. The count starts.'],[2.1,'Step out of the lane before 3 seconds…'],[2.8,'Out in time. Legal!']]},
+ caps:[[0,'Player 2 is in the lane. The count starts.'],[2.1,'Step out of the lane before 3 seconds…'],[2.8,'Out in time. OK!']]},
 S3B:{dur:4.2,view:[0,0,500,380],verdict:['bad','❌ 3 SECONDS in the lane'],alt:'Top-down court with the lane outlined in gold. A teammate stands in the lane while a timer counts one, two, three.',altq:'Top-down court with the lane outlined in gold. A teammate is standing in the lane. Watch the timer.',
  items:[
   LANEBOX,
@@ -87,7 +87,7 @@ S3B:{dur:4.2,view:[0,0,500,380],verdict:['bad','❌ 3 SECONDS in the lane'],alt:
  ],
  caps:[[0,'Player 2 is in the lane. The count starts.'],[2.9,'3 seconds in the lane. Turnover!']]},
 
-FT1:{dur:4.0,view:[0,0,500,330],verdict:['ok','✅ LEGAL: everyone waits for the rim'],alt:'Top-down view of a free throw. Players start outside the lane on their spots, stay there until the ball touches the rim, then move in for the rebound.',
+FT1:{dur:4.0,view:[0,0,500,330],verdict:['ok','✅ OK: everyone waits for the rim'],alt:'Top-down view of a free throw. Players start outside the lane on their spots, stay there until the ball touches the rim, then move in for the rebound.',
  items:[
   LANEBOX,
   RAW(`<rect x="150" y="64" width="34" height="22" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><rect x="316" y="64" width="34" height="22" rx="3" fill="none" stroke="#E4572E" stroke-width="3.5"/><text x="78" y="80" text-anchor="end" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text><text x="422" y="80" font-size="15" font-weight="800" fill="#B34A1E">BLOCK</text>`),
@@ -116,7 +116,7 @@ FT2:{dur:4.0,view:[0,0,500,330],verdict:['bad','❌ TOO EARLY: left the block be
  ],
  caps:[[0,'The shooter is at the line. Everyone else should start outside the lane, on their block.'],[1,'A player steps in while the ball is still in the air!'],[1.9,'The ball hasn\'t touched the rim yet. Too early. The ref warns first. If it keeps happening, the team that did not break the rule passes the ball in from out of bounds.']]},
 
-HC1:{dur:5.4,view:[0,330,500,290],verdict:['ok','✅ LEGAL: wait for the ball to cross half court'],alt:'Top-down view of the middle of the court. Defenders wait on their side of the half-court line. They guard the dribbler only after the ball crosses half court.',
+HC1:{dur:5.4,view:[0,330,500,290],verdict:['ok','✅ OK: wait for the ball to cross half court'],alt:'Top-down view of the middle of the court. Defenders wait on their side of the half-court line. They guard the dribbler only after the ball crosses half court.',
  items:[
   DIRARROW,
   O('2',st(105,545)),O('3',st(395,545)),
@@ -150,7 +150,7 @@ PR1:{dur:0,view:[0,330,500,290],verdict:['info','🔒 THIS IS A PRESS: only allo
  ],
  caps:[[0,'A press means guarding before the offense crosses half court. In our league, this is only allowed in the last 4 minutes (and only if the score allows it).']]},
 
-OS1:{dur:0,view:[0,0,500,345],verdict:['ok','✅ LEGAL: only 2 defenders outside'],alt:'Top-down half court. Five defenders. Exactly two of them are outside the 3-point line. Three are inside.',
+OS1:{dur:0,view:[0,0,500,345],verdict:['ok','✅ OK: only 2 defenders outside'],alt:'Top-down half court. Five defenders. Exactly two of them are outside the 3-point line. Three are inside.',
  items:[
   ...OS_OFF,
   D('1',st(250,272)),D('3',st(372,256)),
@@ -159,7 +159,7 @@ OS1:{dur:0,view:[0,0,500,345],verdict:['ok','✅ LEGAL: only 2 defenders outside
   RAW(pill(6,308,204,'Outside the line: 2 ✓',C.ok),{rev:true}),
  ],
  caps:[[0,'The orange rings show defenders outside the line. Two is the limit.']]},
-OS2:{dur:0,view:[0,0,500,345],verdict:['bad','❌ NOT LEGAL: 3 defenders outside'],alt:'Top-down half court. Five defenders. Three of them are outside the 3-point line.',altq:'Top-down half court with five offensive and five defensive players. Some defenders are inside the 3-point line and some are outside.',
+OS2:{dur:0,view:[0,0,500,345],verdict:['bad','❌ NOT OK: 3 defenders outside'],alt:'Top-down half court. Five defenders. Three of them are outside the 3-point line.',altq:'Top-down half court with five offensive and five defensive players. Some defenders are inside the 3-point line and some are outside.',
  items:[
   ...OS_OFF,
   D('1',st(250,272)),D('3',st(372,256)),D('2',st(108,252)),
@@ -168,7 +168,7 @@ OS2:{dur:0,view:[0,0,500,345],verdict:['bad','❌ NOT LEGAL: 3 defenders outside
   RAW(pill(6,308,204,'Outside the line: 3 ✗',C.bad),{rev:true}),
  ],
  caps:[[0,'Three defenders are outside the line. That\'s one too many!']]},
-OS3:{dur:3.0,view:[0,0,500,345],verdict:['ok','✅ LEGAL: started inside, ball in the air'],alt:'Top-down half court. A pass is in the air. A defender who started with both feet inside the 3-point line steps out and steals the pass.',
+OS3:{dur:3.0,view:[0,0,500,345],verdict:['ok','✅ OK: started inside, ball in the air'],alt:'Top-down half court. A pass is in the air. A defender who started with both feet inside the 3-point line steps out and steals the pass.',
  items:[
   O('1',st(250,312)),O('2',st(95,215)),O('3',st(405,215)),O('4',st(30,40)),O('5',st(250,112)),
   D('1',st(250,272)),D('3',st(372,256)),
@@ -178,7 +178,7 @@ OS3:{dur:3.0,view:[0,0,500,345],verdict:['ok','✅ LEGAL: started inside, ball i
   BL([[0,264,308],[0.8,264,308],[1.9,152,232],[3,152,232]]),
   TX(250,26,[[0,'Defender 2 starts with both feet inside.',C.ink],[1.0,'Ball in the air: Defender 2 may step out!',C.ok]],{z:16}),
  ],
- caps:[[0,'A pass is thrown. Defender 2 has both feet inside the line.'],[0.9,'The ball is in the air, so Defender 2 can step out to steal it.'],[2,'Good steal. Legal, because Defender 2 started inside!']]},
+ caps:[[0,'A pass is thrown. Defender 2 has both feet inside the line.'],[0.9,'The ball is in the air, so Defender 2 can step out to steal it.'],[2,'Good steal. OK, because Defender 2 started inside!']]},
 
 SC:{dur:0,view:[0,0,500,330],verdict:['info','🏀 How many points?'],alt:'Top-down half court showing a free-throw line worth one point, the area inside the 3-point line worth two points, and the area behind the 3-point line worth three points.',
  items:[
@@ -186,14 +186,14 @@ SC:{dur:0,view:[0,0,500,330],verdict:['info','🏀 How many points?'],alt:'Top-d
  ],
  caps:[[0,'Free throw = 1 point. Inside the 3-point line = 2 points. Both feet behind the line = 3 points.']]},
 
-OB1:{dur:4.0,view:[0,330,500,290],verdict:['ok','✅ LEGAL: keep moving forward'],alt:'Top-down view of the middle of the court. A dribbler crosses half court and keeps going toward the basket.',
+OB1:{dur:4.0,view:[0,330,500,290],verdict:['ok','✅ OK: keep moving forward'],alt:'Top-down view of the middle of the court. A dribbler crosses half court and keeps going toward the basket.',
  items:[
   DIRARROW,
   O('1',[[0,250,592],[3.4,250,400],[4,250,400]]),
   BL([[0,266,594],[3.4,266,402],[4,266,402]],{bounce:[[0,4]]}),
   D('1',st(150,392)),
  ],
- caps:[[0,'The dribbler brings the ball up.'],[1.9,'Crossing half court…'],[3.4,'Staying in the front court. Legal!']]},
+ caps:[[0,'The dribbler brings the ball up.'],[1.9,'Crossing half court…'],[3.4,'Staying in the front court. OK!']]},
 OB2:{dur:4.2,view:[0,330,500,290],verdict:['bad','❌ OVER-AND-BACK: dribbled back over half court'],alt:'Top-down view of the middle of the court. A dribbler crosses half court, then dribbles back over the half-court line.',altq:'Top-down view of the middle of the court. A dribbler crosses half court. Watch where the ball goes next.',
  items:[
   DIRARROW,
@@ -230,7 +230,7 @@ TU1:{dur:0,view:[80,180,340,260],verdict:['info','🤝 TIE-UP: the possession ar
   RAW(`<g transform="translate(250 360)"><polygon points="0,-16 28,0 0,16" fill="${C.gold}" stroke="${C.ink}" stroke-width="2.5"/><text x="40" y="6" font-size="16" font-weight="800" fill="${C.ink}">arrow</text></g>`,{rev:true}),
  ],
  caps:[[0,'Two players grab the ball at the same time. The possession arrow shows whose turn it is. Then the arrow flips.']]},
-OBR:{dur:3.8,view:[0,330,500,290],verdict:['ok','✅ LEGAL: the player ran back. The ball stayed across.'],alt:'Top-down view of the middle of the court. After the ball is across half court, a player without the ball runs back, and the ball stays in the front court.',
+OBR:{dur:3.8,view:[0,330,500,290],verdict:['ok','✅ OK: the player ran back. The ball stayed across.'],alt:'Top-down view of the middle of the court. After the ball is across half court, a player without the ball runs back, and the ball stays in the front court.',
  items:[
   DIRARROW,
   O('1',st(250,420)),
@@ -238,7 +238,7 @@ OBR:{dur:3.8,view:[0,330,500,290],verdict:['ok','✅ LEGAL: the player ran back.
   O('2',[[0,180,430],[1.6,180,430],[3.2,180,530],[3.8,180,530]]),
   D('1',st(150,392)),
  ],
- caps:[[0,'The ball is already in the front court.'],[1.6,'A teammate runs back over half court…'],[3.2,'The player can go back. The ball stays across. Legal!']]},
+ caps:[[0,'The ball is already in the front court.'],[1.6,'A teammate runs back over half court…'],[3.2,'The player can go back. The ball stays across. OK!']]},
 
 BN1:{dur:0,plain:true,view:[0,0,500,280],verdict:['info','Fouls in a quarter: throw-in, then 2 free throws after 5'],alt:'A quarter foul count. Until 5 team fouls, a foul that is not on a shooter is a throw-in. After 5, the fouled player shoots 2 free throws.',
  items:[
