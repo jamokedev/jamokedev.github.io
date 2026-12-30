@@ -194,16 +194,11 @@ class Scene{
     if(this.called)return;
     this.called=true;
     this.pause();
-    if(this.callBox){
-      this.callBox.querySelectorAll('button').forEach(b=>b.disabled=true);
-      const p=this.callBox.querySelector('p');
-      if(p)p.textContent=this.dur?'Watch the ending.':'Here is the call.';
-    }
-    const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(this.dur&&!reduce){
-      this.t=0;
-      this.play(()=>this.reveal());
-    }else this.reveal();
+    this.rev=true;
+    this.draw();
+    const svg=this.host.querySelector('svg');
+    if(svg&&this.d.alt)svg.setAttribute('aria-label',this.d.alt);
+    if(this.callBox)this.callBox.hidden=true;
   }
   reveal(){
     this.rev=true;this.pause();this.t=this.dur;this.draw();

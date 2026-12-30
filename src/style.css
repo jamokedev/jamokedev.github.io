@@ -65,6 +65,7 @@ footer.foot a{color:var(--gold)}
 .badge{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .badge b{color:var(--gold)}
 .big{font-size:1.25rem;font-weight:800;margin:4px 0 14px}
+.rule-line{font-weight:800;margin:8px 0 12px}
 .sub-h{font-size:1.05rem;font-weight:800;margin:22px 0 10px;color:var(--blue-d)}
 .pair{display:grid;gap:14px;grid-template-columns:1fr;margin:8px 0 16px}
 @media(min-width:720px){.pair{grid-template-columns:1fr 1fr}}
