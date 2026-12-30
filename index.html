@@ -1875,14 +1875,14 @@ function initFtTiming(root){
 }
 
 const TF=['True','False'];
-const CALL=['Legal play','Traveling','Double dribble'];
+const CALL=['OK','Traveling','Double dribble'];
 const LESSON={travel:'Traveling',double:'Double dribble',three:'3 seconds',fouls:'Fouls',freethrows:'Free throws',half:'Half-court defense',press:'The press rule',outside:'2 outside the arc',scoring:'Scoring',oob:'Out of bounds',overback:'Over-and-back',poss:'Possession'};
 
 const QUESTIONS=[
  {id:'T1',tag:'travel',lesson:'travel',q:'True or false: You are holding the ball. You can walk or run with it as long as you don\'t dribble.',o:TF,a:1,why:'Once you stop dribbling, you can\'t walk or run with the ball. Pivot, pass, or shoot!'},
  {id:'T2',tag:'travel',lesson:'travel',scene:'TR2',q:'Watch the play. What\'s the call?',o:CALL,a:1,why:'The player took 3 steps with the ball. Two steps are OK when you pick up the ball, but a third step is traveling.'},
  {id:'T3',tag:'travel',lesson:'travel',q:'You stopped dribbling and your left foot is your pivot foot. What can you do?',o:['Spin on your left foot, then pass or shoot','Slide your left foot closer to the basket','Run 3 steps toward the basket','Hop on your left foot to get past the defender'],a:0,why:'Your pivot foot stays planted. You can spin on it, then pass or shoot. You can\'t slide it, hop, or run.'},
- {id:'T4',tag:'travel',lesson:'travel',q:'True or false: You catch a pass while running and take two steps to shoot a layup. That\'s traveling.',o:TF,a:1,why:'Up to two steps while you pick up the ball and shoot or pass is legal. Layups are safe!'},
+ {id:'T4',tag:'travel',lesson:'travel',q:'True or false: You catch a pass while running and take two steps to shoot a layup. That\'s traveling.',o:TF,a:1,why:'Up to two steps while you pick up the ball and shoot or pass is OK. Layups are safe!'},
  {id:'T5',tag:'travel',lesson:'travel',scene:'TR4',q:'Watch the player\'s feet. What\'s the call?',o:CALL,a:1,why:'The pivot foot slid across the floor. A pivot foot has to stay planted.'},
 
  {id:'D1',tag:'double',lesson:'double',q:'True or false: You dribble, catch the ball with both hands, then start dribbling again. That\'s a double dribble.',o:TF,a:0,why:'Once you stop dribbling, you can\'t start again. Pass or shoot instead!'},
@@ -1890,7 +1890,7 @@ const QUESTIONS=[
  {id:'D4',tag:'double',lesson:'double',q:'You just stopped your dribble. What is OK to do next?',o:['Pass or shoot','Start dribbling again','Run with the ball'],a:0,why:'After you stop dribbling you can pivot, pass, or shoot. You can\'t dribble again.'},
 
  {id:'S1',tag:'three',lesson:'three',q:'True or false: The 3-seconds-in-the-lane rule is for players on the team that has the ball (the offense).',o:TF,a:0,why:'Right! If your team has the ball, don\'t stay in the lane for 3 seconds in a row.'},
- {id:'S2',tag:'three',lesson:'three',scene:'S3B',q:'Watch the timer. What\'s the call?',o:['Legal play','3 seconds in the lane','Traveling'],a:1,why:'The player stayed in the lane for 3 seconds in a row while the team had the ball.'},
+ {id:'S2',tag:'three',lesson:'three',scene:'S3B',q:'Watch the timer. What\'s the call?',o:['OK','3 seconds in the lane','Traveling'],a:1,why:'The player stayed in the lane for 3 seconds in a row while the team had the ball.'},
  {id:'S3',tag:'three',lesson:'three',q:'You\'ve been in the lane for 2 seconds while your team has the ball. What should you do?',o:['Step out of the lane with both feet','Stay put and hope nobody counts','Keep one foot in the lane and one foot out','Jump up and down in the lane'],a:0,why:'Step out with both feet, and the count starts over. One foot in the lane still counts as in the lane.'},
 
  {id:'F1',tag:'fouls',lesson:'fouls',scene:'FR2',q:'Watch the play. What\'s the call?',o:['No foul','Reaching foul','Traveling'],a:1,why:'The defender reached in and hit the dribbler\'s arm instead of the ball.'},
@@ -1913,10 +1913,10 @@ const QUESTIONS=[
 
  {id:'FB1',tag:'ftblock',lesson:'freethrows',q:'True or false: On a free throw, lane players can leave the block when the shooter lets go.',o:TF,a:1,why:'Wait until the ball touches the rim. Rim first, then go!'},
  {id:'FB2',tag:'ftblock',lesson:'freethrows',q:'During a free throw, when can players lined up along the lane move in for the rebound?',o:['When the ball touches the rim','When the shooter picks up the ball','As soon as the free throw leaves the shooter\'s hand','When the ball reaches the top of its arc'],a:0,why:'On a free throw in our league, players stay on the block until the ball touches the rim. The rest of the time, players can be in the lane. Offensive players just can\'t stay there 3 seconds in a row.'},
- {id:'FB3',tag:'ftblock',lesson:'freethrows',scene:'FT2',q:'On this free throw, a teammate steps in while the ball is still in the air. What\'s the call?',o:['Too early. Stay on the block until the rim','Legal play. Players can move any time','Reaching foul','Traveling'],a:0,why:'The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the team that did not break the rule passes the ball in from out of bounds.'},
+ {id:'FB3',tag:'ftblock',lesson:'freethrows',scene:'FT2',q:'On this free throw, a teammate steps in while the ball is still in the air. What\'s the call?',o:['Too early. Stay on the block until the rim','OK. Players can move any time','Reaching foul','Traveling'],a:0,why:'The ref gives a warning the first time. If it keeps happening, the ref blows the whistle and the team that did not break the rule passes the ball in from out of bounds.'},
 
  {id:'H1',tag:'half',lesson:'half',q:'True or false: Most of the game, defenders can start guarding the ball handler before the ball crosses half court.',o:TF,a:1,why:'Most of the game we play half-court defense. Wait for the ball to cross half court.'},
- {id:'H2',tag:'half',lesson:'half',scene:'HC2',q:'It\'s the middle of the game. What\'s wrong with this play?',o:['The defender went to guard before the ball crossed half court','The dribbler is traveling','The defender fouled','Nothing. It\'s legal'],a:0,why:'Defenders wait in their half until the ball crosses half court.'},
+ {id:'H2',tag:'half',lesson:'half',scene:'HC2',q:'It\'s the middle of the game. What\'s wrong with this play?',o:['The defender went to guard before the ball crossed half court','The dribbler is traveling','The defender fouled','Nothing. It\'s OK'],a:0,why:'Defenders wait in their half until the ball crosses half court.'},
  {id:'H3',tag:'half',lesson:'half',q:'Most of the game, where should defenders wait for the offense?',o:['In their own half, until the ball crosses half court','Anywhere on the court','Near the other team\'s basket'],a:0,why:'Half-court defense: wait for the ball at half court, then guard it.'},
 
  {id:'P1',tag:'press',lesson:'press',q:'When can a team press?',o:['Last 4 minutes, unless ahead by 10 or more','Any time the coach says so','Only in the first 4 minutes','Only when ahead by 10 or more'],a:0,why:'A press is only allowed in the last 4 minutes. Ahead by 10 or more: no press. A tie can press.'},
@@ -1926,14 +1926,14 @@ const QUESTIONS=[
  {id:'P5',tag:'press',lesson:'press',q:'3 minutes are left and your team is ahead by 6. Can you press?',o:['Yes. It\'s the last 4 minutes and you lead by less than 10','No. You are winning','No. Only losing teams can press'],a:0,why:'In the last 4 minutes you may press if you lead by less than 10.'},
 
  {id:'O1',tag:'outside',lesson:'outside',q:'True or false: When we count defenders outside the 3-point line, a defender with one foot on the line counts as outside.',o:TF,a:0,why:'A foot on the line counts as outside. Both feet must be inside to be "inside."'},
- {id:'O2',tag:'outside',lesson:'outside',scene:'OS2',q:'Count the defenders outside the 3-point line. What\'s going on?',o:['3 defenders are outside the line. That\'s too many','The offense has too many players','Nothing. It\'s legal','A defender is in the lane too long'],a:0,why:'Only 2 defenders can be outside the 3-point line at one time.'},
+ {id:'O2',tag:'outside',lesson:'outside',scene:'OS2',q:'Count the defenders outside the 3-point line. What\'s going on?',o:['3 defenders are outside the line. That\'s too many','The offense has too many players','Nothing. It\'s OK','A defender is in the lane too long'],a:0,why:'Only 2 defenders can be outside the 3-point line at one time.'},
  {id:'O3',tag:'outside',lesson:'outside',q:'2 defenders are already outside. A pass is in the air. A defender who started inside steps out to steal it. OK?',o:['Yes. A defender who started inside can step out','No. Only 2 defenders may ever be outside','Only if the ref says so'],a:0,why:'That\'s the exception. Started inside, and the ball is in the air or loose, so you can step out. After the play, get back inside.'},
  {id:'O4',tag:'outside',lesson:'outside',q:'True or false: A pass is in the air. A defender with one foot outside counts as inside and can step out to steal it.',o:TF,a:1,why:'Both feet have to be inside when the ball is in the air. A foot on the line counts as outside.'},
  {id:'O5',tag:'outside',lesson:'outside',q:'A 3rd defender goes outside while the offense holds the ball. What happens the first time?',o:['The ref gives a warning','The offense gets 2 free throws','The defender is out of the game','The offense gets a point'],a:0,why:'The first time is a warning. If it keeps happening, the ref blows the whistle and the team that did not break the rule passes the ball in from out of bounds.'},
 
  {id:'B1',tag:'basics',lesson:'scoring',q:'A player makes a shot with both feet behind the 3-point line. How many points is it worth?',o:['1','2','3'],a:2,why:'Behind the line = 3 points. Inside the line = 2. Free throw = 1.'},
  {id:'B2',tag:'basics',lesson:'oob',q:'The ball goes out of bounds and you touched it last. Who gets the ball?',o:['The other team','Your team again','Jump ball'],a:0,why:'The team that did NOT touch the ball last gets it.'},
- {id:'B3',tag:'basics',lesson:'overback',scene:'OB2',q:'Watch the play. What\'s the call?',o:['Legal play','Over-and-back','Double dribble'],a:1,why:'Once your team has the ball past half court, it can\'t go back over the half-court line.'},
+ {id:'B3',tag:'basics',lesson:'overback',scene:'OB2',q:'Watch the play. What\'s the call?',o:['OK','Over-and-back','Double dribble'],a:1,why:'Once your team has the ball past half court, it can\'t go back over the half-court line.'},
  {id:'B4',tag:'basics',lesson:'overback',q:'True or false: The ball is across half court. You can dribble it back over the line.',o:TF,a:1,why:'The ball can\'t go back over half court. A player can still run back.'},
  {id:'B5',tag:'basics',lesson:'poss',q:'True or false: When two players both grab the ball (a tie-up), the possession arrow decides who gets it.',o:TF,a:0,why:'The teams take turns getting the ball. The arrow shows whose turn it is.'},
 ];
