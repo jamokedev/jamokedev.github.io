@@ -24,9 +24,9 @@
   <div class="wrap">
     <p class="kicker">🏀 Magic Basketball</p>
     <h1>Know the Rules.<br>Play Smart.</h1>
-    <p class="sub">Watch a play. Make the call. Then try the quiz.</p>
+    <p class="sub">Read the rule. Watch the play. Then try the quiz.</p>
     <div class="hero-btns">
-      <a class="btn primary" href="#travel">Make your first call</a>
+      <a class="btn primary" href="#travel">Start with traveling</a>
       <a class="btn" href="#quiz-top">Jump to the quiz</a>
     </div>
   </div>
@@ -47,8 +47,8 @@
 
 <details class="note" id="parents">
   <summary id="parents-h">For parents</summary>
-  <p>This guide teaches the rules on these pages, plus our league's special rules. Lessons use pictures. On a clip, the player makes a call, then the ending plays.</p>
-  <p><strong>A fun way to use it:</strong> watch one play together, let your player make the call, then ask them to explain it back. After that, try the quiz. It can be taken as many times as they like. Nothing is saved or sent to anyone.</p>
+  <p>This guide teaches the rules on these pages, plus our league's special rules. Lessons use pictures. Each activity comes after a short sentence that states the rule. On a clip, the player makes a call, then the verdict shows and the clip stays where it is.</p>
+  <p><strong>A fun way to use it:</strong> read the rule sentence together, watch one play, let your player make the call, then ask them to explain it back. After that, try the quiz. It can be taken as many times as they like. Nothing is saved or sent to anyone.</p>
   <p>The guide has 6 parts. Use the <strong>Next</strong> button at the bottom of each page, or the tabs at the top.</p>
   <p>Want a paper copy for the fridge? Print the one-page cheat sheet:</p>
   <p><button type="button" class="btn dark small js-print">🖨 Print cheat sheet</button></p>
@@ -60,19 +60,21 @@
 <div class="page wrap" id="page-moving" data-page="moving" hidden>
 <div class="part" id="part-moving">
   <h2>🏀 Part 1: Moving With the Ball</h2>
-  <p>Steps, dribbling, and the lane. Watch the play, then make the call.</p>
+  <p>Steps, dribbling, and the lane. Read the rule, then try it.</p>
   <p class="key"><span class="dot off"></span> Blue = the team with the ball (offense) &nbsp; <span class="dot def"></span> Dark = the defense</p>
 </div>
 
 <article class="rule" id="travel" aria-labelledby="travel-h">
   <header><span class="num">1</span><h3 id="travel-h">Traveling</h3></header>
   <p class="big">Once you stop dribbling, you can't walk or run with the ball.</p>
+  <p class="rule-line">When you pick up the ball, you may take up to 2 steps to shoot or pass.</p>
   <div class="pair">
     <div data-scene="TR1"></div>
     <div data-scene="TR2"></div>
   </div>
   <div class="widget" id="stepcount">
     <h4>Try it: Count the steps</h4>
+    <p class="rule-line">Up to 2 steps, then shoot or pass. A 3rd step is traveling.</p>
     <p>You picked up the ball. Tap once for each step. Then shoot or pass.</p>
     <p class="step-n" aria-live="polite">Steps: 0</p>
     <div class="arc-btns">
@@ -83,13 +85,14 @@
     <div class="result info" aria-live="polite"></div>
   </div>
   <h4 class="sub-h">Pivot foot</h4>
-  <p>One foot stays planted. Spin on it. Don't slide it, drag it, or hop on it. A layup is different: pick up the ball and take up to 2 steps to shoot.</p>
+  <p class="rule-line">Your pivot foot stays planted. Spin on it. Don't slide it, drag it, or hop on it.</p>
   <div class="pair">
     <div data-scene="TR3"></div>
     <div data-scene="TR4"></div>
   </div>
   <div class="widget" id="pivotdrag">
     <h4>Try it: Move the gold foot</h4>
+    <p class="rule-line">Keep the pivot foot planted. You can spin. Sliding it is traveling.</p>
     <p>The gold foot is the pivot foot. Drag it, or tap Spin. Keep it planted to turn.</p>
     <div id="pivotpad"></div>
   </div>
@@ -111,7 +114,7 @@
 
 <article class="rule" id="double" aria-labelledby="double-h">
   <header><span class="num">2</span><h3 id="double-h">Double Dribble</h3></header>
-  <p class="big">When you stop dribbling, you can't start dribbling again.</p>
+  <p class="big rule-line">When you stop dribbling, you can't start dribbling again.</p>
   <div class="pair">
     <div data-scene="DD1"></div>
     <div data-scene="DD2"></div>
@@ -132,7 +135,7 @@
 
 <article class="rule" id="three" aria-labelledby="three-h">
   <header><span class="num">3</span><h3 id="three-h">3 Seconds in the Lane</h3></header>
-  <p class="big">On offense, don't stay in the lane for 3 seconds in a row.</p>
+  <p class="big rule-line">On offense, don't stay in the lane for 3 seconds in a row.</p>
   <p>The <strong>lane</strong> is the painted box in front of the basket. In the pictures, it has a gold outline.</p>
   <div class="pair">
     <div data-scene="S3A"></div>
@@ -140,6 +143,7 @@
   </div>
   <div class="widget" id="lanestep">
     <h4>Try it: Step out before 3</h4>
+    <p class="rule-line">Step out with both feet before the count hits 3, and the count starts over.</p>
     <p>You are in the lane. Tap <strong>Step out</strong> before the count hits 3.</p>
     <p class="step-n" aria-live="polite">Count: 0</p>
     <div class="arc-btns">
@@ -166,7 +170,7 @@
 <div class="page wrap" id="page-fouls" data-page="fouls" hidden>
 <div class="part" id="part-fouls">
   <h2>🤝 Part 2: Fouls and Contact</h2>
-  <p>Contact is part of the game. Watch each play and make the call.</p>
+  <p>Contact is part of the game. Read the rule, then make the call.</p>
   <p class="key"><span class="dot off"></span> Blue = the team with the ball (offense) &nbsp; <span class="dot def"></span> Dark = the defense</p>
 </div>
 
@@ -174,10 +178,12 @@
   <header><span class="num">4</span><h3 id="fouls-h">Fouls</h3></header>
   <p class="big">Play the ball, not the body.</p>
   <p>You can play hard and stand your ground. A foul is HOW you use your body: pushing, holding, hitting, or reaching in the wrong way. A green ring means OK contact. A gold star means a foul.</p>
+  <p class="rule-line">Reaching in and hitting an arm or body is a foul. Sliding your feet with your hands up is OK.</p>
   <div class="pair">
     <div data-scene="FR2"></div>
     <div data-scene="FR1"></div>
   </div>
+  <p class="rule-line">Pushing off a defender is a foul. Hitting a shooter's arm or body is a shooting foul.</p>
   <div class="pair">
     <div data-scene="FO"></div>
     <div data-scene="FS"></div>
@@ -216,6 +222,7 @@
     <li><strong>Foul on a player who is shooting:</strong> free throws (see the next page).</li>
     <li><strong>Any other foul:</strong> until the fouling team has 5 fouls in the quarter, the fouled team throws the ball in. After 5 team fouls in that quarter, the fouled player shoots 2 free throws.</li>
   </ul>
+  <p class="rule-line">Until 5 team fouls in the quarter, a foul that is not on a shooter is a throw-in. After 5, the fouled player shoots 2 free throws.</p>
   <div class="solo"><div data-scene="BN1"></div></div>
   <details class="more"><summary>Want more? Charge vs. block</summary>
     <p><strong>Charge:</strong> A dribbler runs into a defender who got to a spot first and set their feet. The foul is on the dribbler.</p>
@@ -235,7 +242,7 @@
 <article class="rule" id="freethrows" aria-labelledby="ft-h">
   <header><span class="num">5</span><h3 id="ft-h">Free Throws</h3><span class="badge"><b>⭐</b> Our league rule inside</span></header>
   <p class="big">After some fouls, the shooter gets free shots. Nobody can guard them!</p>
-  <p>Each free throw is worth <strong>1 point</strong>. The shooter stays behind the line until the ball touches the rim.</p>
+  <p class="rule-line">Each free throw is worth 1 point. The shooter stays behind the line until the ball touches the rim.</p>
   <h4 class="sub-h">How many free throws?</h4>
   <div class="chips">
     <div class="chip"><div class="n">2</div><p>Fouled while shooting a 2-pointer and missed.</p></div>
@@ -243,13 +250,14 @@
     <div class="chip"><div class="n">1</div><p>Shot went in AND you were fouled. The basket counts, plus 1 free throw.</p></div>
   </div>
   <h4 class="sub-h">⭐ Our league rule: stay on the block!</h4>
-  <p>Players on the lane stay on their <strong>block</strong> until the ball <strong>touches the rim</strong>.</p>
+  <p class="rule-line">Players on the lane stay on their block until the ball touches the rim.</p>
   <div class="pair">
     <div data-scene="FT1"></div>
     <div data-scene="FT2"></div>
   </div>
   <div class="widget" id="fttiming">
     <h4>Try it: When can they move?</h4>
+    <p class="rule-line">On a free throw, players can move when the ball touches the rim.</p>
     <p>Watch the free throw. Tap <strong>Now they can move</strong> at the right time.</p>
     <p class="step-n" aria-live="polite">Ball: ready</p>
     <div class="arc-btns">
@@ -283,7 +291,7 @@
 
 <article class="rule league" id="half" aria-labelledby="half-h">
   <header><span class="num">6</span><h3 id="half-h">Half-Court Defense</h3><span class="badge"><b>⭐</b> Our league</span></header>
-  <p class="big">Most of the game, wait in your half. Guard the ball after it crosses half court.</p>
+  <p class="big rule-line">Most of the game, wait in your half. Guard the ball after it crosses half court.</p>
   <div class="pair">
     <div data-scene="HC1"></div>
     <div data-scene="HC2"></div>
@@ -304,8 +312,6 @@
 <article class="rule league" id="press" aria-labelledby="press-h">
   <header><span class="num">7</span><h3 id="press-h">No Pressing (Until the End)</h3><span class="badge"><b>⭐</b> Our league</span></header>
   <p class="big">A press is guarding the other team before they cross half court.</p>
-  <p>Look at the picture. The defenders are already guarding in the other half, before the ball crosses.</p>
-  <div class="solo"><div data-scene="PR1"></div></div>
   <h4 class="sub-h">You can press only if BOTH of these are true:</h4>
   <ul>
     <li>✅ There are <strong>4 minutes or less</strong> left in the game.</li>
@@ -323,8 +329,12 @@
       <tr><td>3 minutes</td><td>Ahead by 12</td><td class="n">No</td></tr>
     </tbody>
   </table>
+  <p class="rule-line">A press is guarding before half court. In our league, that is only allowed late, and not when you are ahead by 10 or more.</p>
+  <p>Look at the picture. The defenders are already guarding in the other half, before the ball crosses.</p>
+  <div class="solo"><div data-scene="PR1"></div></div>
   <div class="widget" id="presscheck">
     <h4>Try it: Can we press?</h4>
+    <p class="rule-line">You can press only in the last 4 minutes, and not if you are ahead by 10 or more.</p>
     <p>Use the scoreboard, or answer the challenge.</p>
     <div class="seg" role="group" aria-label="Time left">
       <button type="button" data-time="early" aria-pressed="true">More than 4 minutes left</button>
@@ -350,7 +360,7 @@
 
 <article class="rule league" id="outside" aria-labelledby="out-h">
   <header><span class="num">8</span><h3 id="out-h">Only 2 Outside the 3-Point Line</h3><span class="badge"><b>⭐</b> Our league</span></header>
-  <p class="big">When we play half-court defense, only 2 defenders can be outside the 3-point line at one time.</p>
+  <p class="big rule-line">When we play half-court defense, only 2 defenders can be outside the 3-point line at one time.</p>
   <ul>
     <li>A foot on the line counts as <strong>outside</strong>.</li>
     <li>To be <strong>inside</strong>, both feet must be inside the line.</li>
@@ -361,10 +371,11 @@
     <div data-scene="OS2"></div>
   </div>
   <h4 class="sub-h">The exception: steal it!</h4>
-  <p>A defender who starts with <strong>both feet inside</strong> can step out to steal a pass or grab a loose ball. The ball has to be in the air or loose. After the play, get back inside.</p>
+  <p class="rule-line">A defender who starts with both feet inside can step out to steal a pass or grab a loose ball. After the play, get back inside.</p>
   <div class="solo"><div data-scene="OS3"></div></div>
   <div class="widget">
     <h4>Try it: Move the defenders</h4>
+    <p class="rule-line">Only 2 defenders can be outside. A defender who started inside may step out when the ball is up.</p>
     <p>Drag the black defenders, or tap one and use the arrow keys. A foot on the line counts as outside. Then press <strong>Ball is up, steal it</strong>.</p>
     <div id="arctry"></div>
   </div>
@@ -383,6 +394,7 @@
   <article class="rule" id="basics-scoring" aria-labelledby="sc-h">
     <header><h3 id="sc-h">🏀 Scoring</h3></header>
     <p class="big">1 point, 2 points, or 3 points.</p>
+    <p class="rule-line">A free throw is 1 point. Inside the 3-point line is 2. Both feet behind the line is 3.</p>
     <div data-scene="SC"></div>
     <ul>
       <li><strong>Free throw:</strong> 1 point</li>
@@ -394,7 +406,7 @@
   <article class="rule" id="basics-oob" aria-labelledby="oob-h">
     <header><h3 id="oob-h">🚧 Out of Bounds</h3></header>
     <p class="big">Touch the line, and you're out.</p>
-    <p>If you or the ball touch the line or the floor outside it, the ball is out. The team that did <strong>NOT</strong> touch it last gets the ball.</p>
+    <p class="rule-line">If you or the ball touch the line or the floor outside it, the ball is out. The team that did not touch it last gets the ball.</p>
     <div class="pair">
       <div data-scene="OOB1"></div>
       <div data-scene="OOB2"></div>
@@ -403,7 +415,7 @@
   </article>
   <article class="rule" id="basics-overback" aria-labelledby="ob-h">
     <header><h3 id="ob-h">↩️ Over-and-Back</h3></header>
-    <p class="big">Once the ball is across half court, the ball can't go back.</p>
+    <p class="big rule-line">Once the ball is across half court, the ball can't go back.</p>
     <p>A player can still run back. The ball can't be dribbled or passed back over the line.</p>
     <div class="pair">
       <div data-scene="OB1"></div>
@@ -414,7 +426,7 @@
   </article>
   <article class="rule" id="basics-poss" aria-labelledby="poss-h">
     <header><h3 id="poss-h">➡️ Who Gets the Ball?</h3></header>
-    <p class="big">When two players grab the ball at the same time, the teams take turns.</p>
+    <p class="big rule-line">When two players grab the ball at the same time, the teams take turns.</p>
     <p>This is a <strong>tie-up</strong>. The <strong>possession arrow</strong> points to the team whose turn it is. After they get the ball, the arrow flips.</p>
     <div data-scene="TU1"></div>
     <p class="hook">🧠 Take turns!</p>
