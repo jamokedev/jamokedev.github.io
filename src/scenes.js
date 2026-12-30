@@ -139,7 +139,7 @@ HC2:{dur:3.6,view:[0,330,500,290],verdict:['bad','❌ TOO EARLY: guarded before 
  ],
   caps:[[0.8,'A defender runs past half court to guard the dribbler.'],[2,'The ball hasn\'t crossed half court yet. The ref warns first. If it keeps happening, the team that did not break the rule passes the ball in from out of bounds.']]},
 
-PR1:{dur:0,view:[0,0,500,940],bg:FULLCOURT,verdict:['info','🔒 THIS IS A PRESS: only allowed late in the game'],alt:'Top-down full court. Three defenders press near the offense baseline, one defender waits at half court, and one defender stays back deep near the basket the defense is protecting.',
+PR1:{dur:0,view:[0,370,500,570],bg:FULLCOURT,verdict:['info','🔒 THIS IS A PRESS: only allowed late in the game'],alt:'Top-down view of a little more than half court. Three defenders press near the offense baseline, one defender waits at half court, and offensive players 4 and 5 get open around half court.',
  items:[
   DIRARROW,
   O('2',st(95,850)),O('3',st(405,850)),O('4',st(125,545)),O('5',st(375,545)),
