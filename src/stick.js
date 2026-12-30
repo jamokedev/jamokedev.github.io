@@ -75,12 +75,12 @@ function travelScene(legal){
   if(!legal)items.push(BU(290,120,'TRAVELING!',{vis:[t3,99],rev:true}));
   return {
     dur,view:[0,0,500,330],bg:BG_HOOP,
-    verdict:legal?['ok','✅ LEGAL: 2 steps, then shoot']:['bad','❌ TRAVELING: 3 steps with the ball'],
+    verdict:legal?['ok','✅ OK: 2 steps, then shoot']:['bad','❌ TRAVELING: 3 steps with the ball'],
     alt:legal?'Side view of a stick figure player. The player dribbles, picks up the ball, takes two steps, and shoots a layup.':'Side view of a stick figure player. The player dribbles, picks up the ball, then takes three steps while still holding it.',
     altq:legal?'Side view of a stick figure player. The player dribbles, then picks up the ball. Watch the feet.':'Side view of a stick figure player. The player dribbles, then picks up the ball. Watch the feet.',
     items,
     caps:legal?
-      [[0,'Dribble up the court.'],[TG,'Pick up the ball. The dribble is over.'],[t1,'Step 1…'],[t2,'Step 2…'],[tApex-0.3,'…and shoot! Two steps, then shoot. Legal!']]:
+      [[0,'Dribble up the court.'],[TG,'Pick up the ball. The dribble is over.'],[t1,'Step 1…'],[t2,'Step 2…'],[tApex-0.3,'…and shoot! Two steps, then shoot. OK!']]:
       [[0,'Dribble up the court.'],[TG,'Pick up the ball. The dribble is over.'],[t1,'Step 1…'],[t2,'Step 2…'],[t3,'Step 3 with the ball. That\'s traveling! Turnover.']]
   };
 }
@@ -121,8 +121,8 @@ function dribbleScene(legal){
     ball=seqBall([[TG,dribBall(F,[0,TG,P])],[TG+0.26,pickup],[tRel,held],[tCatch,toB],[999,t=>heldAt(B,t)]]);
     items.unshift(B);
     label=LABEL([[0,'Dribbling',C.off],[TG,'Holding the ball. Dribble is over.',C.warn],[tRel-0.1,'Pass!',C.ok]],{x:250});
-    caps=[[0,'The player dribbles.'],[TG,'Stop dribbling. Now you can only pass, shoot, or pivot.'],[tRel-0.1,'Pass to a teammate. Legal!']];
-    verdict=['ok','✅ LEGAL: stop dribbling, then pass'];
+    caps=[[0,'The player dribbles.'],[TG,'Stop dribbling. Now you can only pass, shoot, or pivot.'],[tRel-0.1,'Pass to a teammate. OK!']];
+    verdict=['ok','✅ OK: stop dribbling, then pass'];
     alt='Side view of two stick figure players. One dribbles in place, stops and holds the ball, then passes it to a teammate.';
     altq=alt;
     dur=tCatch+0.9;

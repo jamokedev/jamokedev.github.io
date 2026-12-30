@@ -129,7 +129,7 @@ class Scene{
     }
     const foul=kind==='foul';
     return `<div class="callit"><p>What's the call?</p><div class="call-btns">`+
-      `<button type="button" class="btn dark small" data-call="ok">${foul?'No foul':'Legal'}</button>`+
+      `<button type="button" class="btn dark small" data-call="ok">${foul?'No foul':'OK'}</button>`+
       `<button type="button" class="btn dark small" data-call="bad">${foul?'Foul':'Not OK'}</button>`+
       `</div></div>`;
   }
